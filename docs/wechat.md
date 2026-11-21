@@ -17,6 +17,8 @@
 | arm64 | `WeChatLinux_arm64.deb` | `WeChatLinux_arm64.rpm` | `WeChatLinux_arm64.AppImage` |
 | loongarch64 | `WeChatLinux_LoongArch.deb` | 无 | 无 |
 
+**只装 deb / rpm，不要装 AppImage。**
+
 deb 内部信息（实测）：
 
 - 包名 `wechat`（**不是** `weixin`），`Provides: wechat`
@@ -35,7 +37,7 @@ deb 内部信息（实测）：
 | Flatpak | `flatpak list --app` 里有 `com.tencent.WeChat` | `flatpak update com.tencent.WeChat` |
 | deb（apt / dpkg） | `dpkg -l` 里有 `wechat`；`/usr/bin/wechat` 存在 | 重新下载 deb 后 `sudo apt install ./WeChatLinux_x86_64.deb` |
 | rpm（dnf / yum） | `rpm -q wechat` 有输出；`/usr/bin/wechat` 存在 | 重新下载 rpm 后 `sudo dnf install ./WeChatLinux_x86_64.rpm` |
-| AppImage | 家里有 `WeChatLinux_*.AppImage` 文件 | 下载新 AppImage 覆盖旧文件，重新 `chmod +x` |
+| AppImage（仅已装的机器） | 家里有 `WeChatLinux_*.AppImage` 文件 | 下载新 AppImage 覆盖旧文件，重新 `chmod +x` |
 | AUR（Arch 系） | `pacman -Q` 里有 `wechat-bin` / `wechat-appimage` / `tencent-wechat` | `paru -S wechat-bin`（沿用当初的包名） |
 
 ### Flatpak（推荐）
@@ -84,15 +86,11 @@ curl -LO https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.rpm
 sudo dnf install ./WeChatLinux_x86_64.rpm
 ```
 
-### AppImage
+### AppImage（不装）
 
-```bash
-curl -LO https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage
-chmod +x WeChatLinux_x86_64.AppImage
-./WeChatLinux_x86_64.AppImage
-```
-
-需要 fuse2；AppImage 自带更新的话可能因为腾讯的下载域名策略失败，失败就手动下载覆盖。
+本项目约定 Linux 上只用 deb / rpm 包，不用 AppImage。官方虽然提供 AppImage，
+但它不进包管理器、依赖和更新都不受管、还依赖 fuse2，所以不作为安装方式。
+真要用得先跟用户说明并得到明确同意。
 
 ### AUR（Arch 系）
 
@@ -162,12 +160,8 @@ dpkg -l wechat        # 或 rpm -q wechat
 
 ### AppImage
 
-```bash
-curl -LO https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage
-chmod +x WeChatLinux_x86_64.AppImage
-```
-
-覆盖前先退出会运行的旧实例。
+只用于**已经**是 AppImage 安装的机器上做原地更新（沿用原安装方式）。
+新装不走这条。覆盖前先退出会运行的旧实例。
 
 ### AUR
 

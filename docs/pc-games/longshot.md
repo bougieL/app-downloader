@@ -49,6 +49,11 @@ nightly 未测试，可能弄坏存档和设置。
 
 ## 安装（Linux）
 
+**上游只发 AppImage，没有 deb / rpm 包**（Linux 上没有别的选择，Windows 版是 exe）。
+按项目约定，遇到这种情况要**先向用户说明**：上游没提供 deb/rpm，
+AppImage 不进包管理器、依赖和更新都不受管、还要 fuse2，
+并给出替代方案（源码编译等），得到用户同意后才装。
+
 ```bash
 mkdir -p ~/.local/opt/longshot
 # Launcher（图形界面，负责构建和更新）

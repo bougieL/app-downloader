@@ -14,6 +14,8 @@
 | x86_64 | `CC-Switch-v<版本>-Linux-x86_64.deb` | `CC-Switch-v<版本>-Linux-x86_64.rpm` | `CC-Switch-v<版本>-Linux-x86_64.AppImage` |
 | aarch64 | `CC-Switch-v<版本>-Linux-arm64.deb` | `CC-Switch-v<版本>-Linux-arm64.rpm` | `CC-Switch-v<版本>-Linux-arm64.AppImage` |
 
+**只装 deb / rpm，不要装 AppImage。**
+
 系统级安装（需要 sudo）：
 
 ```bash
@@ -26,7 +28,8 @@ sudo dnf install ./CC-Switch-v<版本>-Linux-x86_64.rpm
 
 装在 `/usr/bin/cc-switch`。
 
-不想用 sudo 就用 AppImage：`chmod +x` 后直接运行，或放 `~/apps/` 再软链到 `~/.local/bin/cc-switch`。
+不想用 sudo 的话把 deb 解到 `~/apps/` 再软链到 `~/.local/bin/cc-switch`。
+**不用 AppImage**（项目约定：Linux 上只用 deb / rpm 包）。
 
 ### macOS
 
@@ -62,7 +65,7 @@ sudo dnf install ./CC-Switch-v<版本>-Linux-x86_64.rpm
   dnf 装本地 rpm 会提示 `skipped OpenPGP checks for 1 package from repository: @commandline`，
   属正常（本地文件没签名），不影响安装。
 - **Flathub 上没有 CC Switch**（搜 "cc switch" 只匹配到无关的 Omnidict），
-  想要免 sudo 就用 AppImage 放 `~/apps/`。
+  想要免 sudo 就把 deb 解到 `~/apps/` 自己配 PATH 和桌面入口，不用 AppImage。
 - **rpm 包不带 sha256 校验值**：`latest.json` 里只有 `url` 和 `signature`（Tauri 自己的
   签名，不是文件哈希），校验只能靠 `rpm -qp <包>` 看包名版本能否正常读出，
   读不出就是下坏了。

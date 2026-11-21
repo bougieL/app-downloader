@@ -19,6 +19,8 @@
 同一个 release 里还有 `Obsidian-<版本>.AppImage`、`obsidian-<版本>.tar.gz`（免安装）、
 `obsidian-<版本>.asar.gz`（只含 asar 源码，供打包用）、`.apk`（Android）。
 
+**新装只用 deb，不用 AppImage**（项目约定：Linux 上只用 deb / rpm 包）。
+
 ## 安装方式清单
 
 装的时候选了哪种，以后就更新哪种。
@@ -26,7 +28,7 @@
 | 安装方式 | 识别特征 | 沿用该方式的更新命令 |
 | --- | --- | --- |
 | deb（apt / dpkg） | `dpkg -l` 里有 `obsidian`；`/usr/bin/obsidian` 存在 | 下载新 deb 后 `sudo apt install ./obsidian_<版本>_amd64.deb` |
-| AppImage | 家里有 `Obsidian-*.AppImage` 文件 | 下载新 AppImage 覆盖 |
+| AppImage（仅已装的机器） | 家里有 `Obsidian-*.AppImage` 文件 | 下载新 AppImage 覆盖 |
 | tar.gz 免安装 | 家里有解压出来的 `Obsidian-*.tar.gz` 目录 | 下载新 tar.gz 整目录替换 |
 | macOS dmg | `/Applications/Obsidian.app` | 下载新 dmg 覆盖 `.app` |
 | Windows exe | `%LOCALAPPDATA%\Programs\Obsidian\` | 运行新安装器覆盖 |

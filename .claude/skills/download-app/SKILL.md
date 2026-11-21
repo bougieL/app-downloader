@@ -35,7 +35,15 @@ gh api repos/<owner>/<repo>/releases/latest --jq '.tag_name, (.assets[].name)'
 - 非目标架构的资产（注意 `starship-arm-unknown-...`、`trivy_..._Linux-ARM.tar.gz` 这类 32 位 ARM 别选错）。
 - 签名与校验文件：`.sig` `.sigstore` `.sha256` `.sha256sum`；`checksums.txt` / `SHA2-256SUMS` 单独留着做校验。
 
-优先级：命令行工具 `.tar.gz` > `.zip` > 裸二进制；桌面客户端按平台选安装包（Linux 用 `.deb`/`.rpm`/`.AppImage`，macOS 用 `.dmg`/`.app.tar.gz`，Windows 用 `.exe`/`.msi`），注意同平台可能有多个架构变体（如 `amd64` 与 `arm64`），按目标架构挑。同名多个时 Linux 优先 `musl`（静态、依赖少）。
+优先级：命令行工具 `.tar.gz` > `.zip` > 裸二进制；桌面客户端按平台选安装包（Linux 只用 `.deb`/`.rpm`，macOS 用 `.dmg`/`.app.tar.gz`，Windows 用 `.exe`/`.msi`），注意同平台可能有多个架构变体（如 `amd64` 与 `arm64`），按目标架构挑。同名多个时 Linux 优先 `musl`（静态、依赖少）。
+
+**不要安装 AppImage。** AppImage 不进包管理器、不管依赖、不管更新，装完就是散落的裸文件。
+
+Linux 上如果 release 里只有 `.AppImage`、没有 `.deb` / `.rpm`：
+
+- **不要**下载并安装 AppImage，先跟用户说明：上游没提供 deb/rpm 包，AppImage 的缺点（不进包管理器、依赖/更新都不受管、可能需要 FUSE），以及可选的替代方案（flatpak、源码编译、第三方打包源）。
+- 由用户决定怎么做：用户明确说装 AppImage 才装；用户让走 flatpak / 源码就用对应方式。
+- 别自作主张直接 `chmod +x` 跑起来，也别把 AppImage 当成「免 sudo 免安装」的默认答案。
 
 ## 4. 下载与解压
 
@@ -44,7 +52,7 @@ gh api repos/<owner>/<repo>/releases/latest --jq '.tag_name, (.assets[].name)'
 ```bash
 mkdir -p tmp/<app>
 gh release download <tag> --repo <owner>/<repo> --pattern '<资产名>' --dir tmp/<app> --clobber
-tar -xzf <资产名>        # .zip 用 unzip；.deb 用 dpkg-deb -x；.AppImage 直接 chmod +x 运行
+tar -xzf <资产名>        # .zip 用 unzip；.deb 用 dpkg-deb -x（只解包检查内容时）；rpm 用 rpm2cpio | cpio
 ```
 
 ## 5. 校验
@@ -58,7 +66,8 @@ release 提供 `checksums.txt` / `SHA2-256SUMS` 时用 `sha256sum -c` 校验，�
 **Linux**
 
 - 命令行工具：可执行文件放 `~/.local/bin/<名字>`，`chmod +x`；仓库里附带的 man/completion 放 `~/.local/share/<app>/`。
-- 桌面客户端（deb/rpm/AppImage）：需要系统级安装时用 `sudo apt install ./<包名>.deb`（rpm 用对应发行版的包管理器），装在 `/usr/bin`；不想用 sudo 就把整包放 `~/apps/<app>/`，AppImage `chmod +x` 后运行。
+- 桌面客户端（deb/rpm）：需要系统级安装时用 `sudo apt install ./<包名>.deb`（rpm 用对应发行版的包管理器），装在 `/usr/bin`；不想用 sudo 就把整包解到 `~/apps/<app>/` 自己配 PATH 和 `.desktop`。
+- 桌面客户端只有 AppImage：按第 3 节的规则先跟用户说明并等用户决定，不要直接装。
 - 桌面入口（`.desktop`）：`Exec` / `Icon` 尽量写绝对路径，否则图形会话的 PATH 里没有 `~/.local/bin` 时菜单点了打不开、图标也可能空白；改完跑 `update-desktop-database ~/.local/share/applications/`。
 
 **macOS**

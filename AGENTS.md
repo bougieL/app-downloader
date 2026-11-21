@@ -50,6 +50,10 @@ CLI 工具（opencode、pi、codex、claude 等）**不走 GitHub Release 下载
 - 安装运行环境优先用 mise；mise 装不了时提醒用户。
 - 需要 sudo 时先说明用途再执行。
 - 安装软件优先 flatpak；包管理优先 pnpm 而非 npm。
+- **不要安装 AppImage 包。** Linux 上装应用只用 deb / rpm 包；如果上游 release 里只有 AppImage、
+  没有 deb / rpm，先向用户说明情况（上游缺什么包、AppImage 的缺点：不受包管理器管、依赖和更新都不自动处理、
+  可能还要 FUSE），并给出替代方案（flatpak、源码编译、第三方打包源），等用户决定后再动手。
+  用户明确要求装 AppImage 才装。
 - 单个代码文件尽量不超过 500 行，超出就拆分。
 - 改完后不要自动提交代码。
 - 回复用中文；代码注释和日志用英文。

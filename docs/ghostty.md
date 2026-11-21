@@ -107,9 +107,11 @@ Fedora 官方源本来就有，装 ghostty 时用的是官方源那份）。
 另一条路是 Terra 仓库（`repos.fyralabs.com/terra`，需要 `--nogpgcheck` 装 `terra-release`），
 里面也有 ghostty，但不推荐额外引入来路不明的源。
 
-不想动系统源的话，还有官方文档列的通用 AppImage（任何发行版可用，源码
+还有官方文档列的通用 AppImage（任何发行版可用，源码
 <https://github.com/pkgforge-dev/ghostty-appimage>）：下载后 `chmod +x` 直接跑，
 不用 sudo，但升级要手动换文件、菜单入口也要自己加。
+**本项目约定不用 AppImage**，所以这条只作为「上游没有 deb/rpm 时向用户说明」时的备选，
+要用得先跟用户说明缺点并得到明确同意。
 
 #### Flatpak
 

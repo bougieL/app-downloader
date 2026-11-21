@@ -140,7 +140,63 @@ sudo dnf install google-chrome-stable
 
 配好后 `sudo dnf update google-chrome-stable` 也会自动走镜像，不用再手动操作。
 
+## 跟随系统深色/浅色主题（Linux）
+
+**现象**：GNOME 下切换系统的深色/浅色后，Chrome 不跟着变。实测最典型的表现是**卡在深色**——
+从深色切回浅色后，Chrome 一直保持深色；反过来浅色→深色有时能跟上。
+网页内容（`prefers-color-scheme`）和浏览器界面（标签栏/菜单）都会这样。
+
+**原因**：
+
+- Chrome 在 Linux 上不直接读 GNOME 的设置，而是通过 xdg-desktop-portal 的
+  `org.freedesktop.portal.Settings` 接口读 `org.freedesktop.appearance` 下的 `color-scheme`，
+  值是 uint32：`0` = default（无偏好）、`1` = prefer-dark、`2` = prefer-light。
+- GNOME 的「浅色」写的是 `org.gnome.desktop.interface color-scheme='default'`，
+  也就是 portal 广播 `0`（无偏好）。Chromium 收到 `0` **不会**当成「浅色」，
+  而是保持上一个值 → 从深色切回来就卡住。
+- 这是上游已知 bug：<https://issues.chromium.org/issues/462191707>（Chromium 142+ / Electron 39+ 复现）。
+  该 issue 的结论是：portal 信号本身发的是对的、应用也收到了，是应用内部又把它覆盖回深色。
+- 顺带说明：`color-scheme='prefer-light'`（portal 广播 `2`，明确的浅色）实测**也解不开**卡住的状态。
+
+**排查命令**（可直接复制，用来确认是不是这个问题）：
+
+```bash
+# GNOME 当前值：default / prefer-dark / prefer-light
+gsettings get org.gnome.desktop.interface color-scheme
+
+# portal 给出的值：0=default 1=prefer-dark 2=prefer-light
+gdbus call --session --dest org.freedesktop.portal.Desktop \
+  --object-path /org/freedesktop/portal/desktop \
+  --method org.freedesktop.portal.Settings.Read "org.freedesktop.appearance" "color-scheme"
+
+# 抓广播信号（切主题时看它发了什么值）
+gdbus monitor --session --dest org.freedesktop.portal.Desktop \
+  --object-path /org/freedesktop/portal/desktop
+```
+
+**判断依据**：切主题时 portal 广播的值是**对的**、Chrome 却不动 → 就是这个 bug。
+如果 portal 广播的值本身就不对，那才需要去查 portal 后端。
+
+**解决办法**：
+
+1. **切完主题完全退出 Chrome 再启动**（Chrome 启动时会正确读到当前主题，实测有效）：
+   ```bash
+   pkill -f "google/chrome/chrome"
+   google-chrome &
+   ```
+   被关掉的标签页用 `Ctrl+Shift+T` 恢复。
+2. **自动化**：监听 `color-scheme` 变化自动重启 Chrome（写一个 systemd user service 即可）。
+3. **不跟随**：在 `chrome://settings/appearance` 里把「模式」手动定成浅色或深色。
+4. **换浏览器**：Firefox 在同一环境下跟随正常。
+
 ## 注意
+
+- **重装 Chrome 解决不了这个问题**。同一份代码、同一个版本，重装后行为完全一致，
+  重装没有意义（2026-11-21 实测：`sudo dnf reinstall google-chrome-stable` 后照旧卡深色）。
+- **不用去改 xdg-desktop-portal 的后端配置**。本机 `xdg-desktop-portal-gnome` 和
+  `xdg-desktop-portal-gtk` 两个后端同时在跑，看起来像「多后端冲突」，
+  但固定成单一后端（`~/.config/xdg-desktop-portal/portals.conf` 里写
+  `[preferred]` + `default=gnome` 或 `default=gtk`）实测行为完全一样，都会卡。
 
 - **Flathub 的 `com.google.Chrome` 在国内同样装不上**。
   它虽然挂在 Flathub 上，但**Chrome 二进制是从 `dl.google.com` 拉官方 deb 再转成 flatpak 的**，
@@ -196,6 +252,8 @@ sudo dnf install google-chrome-stable
 - Widevine 在 `/opt/google/chrome/WidevineCdm/_platform_specific/linux_x64/`。
 - SUID helper 正常：`/opt/google/chrome/chrome-sandbox` 是 `rwsr-xr-x`。
 - 官方源上最新的 rpm 就是 `158.0.8127.36-1`，即已装版本，**没有可更新的**。
+- 2026-11-21 因「不跟随系统深浅色」重装过一次（`sudo dnf reinstall google-chrome-stable`），
+  版本没变（官方源上仍是这个版本），**问题依旧**——见上面「跟随系统深色/浅色主题（Linux）」一节。
 - **没装 flatpak 版**：flatpak 版本体要从 `dl.google.com` 拉官方 deb，
   `dl.google.com` 不通时这条路走不通（见上面「注意」第一条）。
 

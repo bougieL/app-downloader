@@ -18,13 +18,7 @@
 
 ### Linux
 
-资产：`netease-music-gpui-linux-x64.tar.gz`（目前只有 x64）、`netease-music-gpui-<版本>-1.x86_64.rpm`（RPM 包）。
-
-RPM 直接装就行，桌面入口和图标都带在里面（需要系统提供 `alsa-lib` 和 `vulkan-loader`）：
-
-```bash
-sudo dnf install ./netease-music-gpui-0.1.1-1.x86_64.rpm
-```
+资产：`netease-music-gpui-linux-x64.tar.gz`（目前只有 x64）；从加入 RPM 构建之后的 nightly 起，另有 `netease-music-gpui-<版本>-<release>.x86_64.rpm`，见下方「RPM」一节。
 
 解压出 `netease-music-gpui/` 目录，里面是可执行文件 `netease-music-gpui` 和 `assets/`（`icons/`、`images/`、`font/`）。**必须整个目录一起放**，只复制可执行文件会缺资源。
 
@@ -65,6 +59,35 @@ gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor
 macOS 的 `.app` 自带 `163Music.icns`，不用管。
 
 数据目录：`$XDG_DATA_HOME/netease-music-gpui/`（默认 `~/.local/share/netease-music-gpui/`），`session.cookie` 保存登录 Cookie（未加密，权限 `0600`，不要分享）。
+
+#### RPM（Fedora / openSUSE 等用 dnf 的发行版）
+
+上游仓库新增了 RPM 打包，nightly 资产里多出 `netease-music-gpui-<版本>-<release>.x86_64.rpm`（从加入 RPM 构建之后的 nightly 起）。直接用 dnf 装：
+
+```bash
+gh release download <tag> --repo bougieL/netease-music-gpui --pattern "*.rpm" -D ~/下载
+sudo dnf install ~/下载/netease-music-gpui-*.rpm
+```
+
+装完的位置：
+
+| 路径 | 说明 |
+| --- | --- |
+| `/usr/lib64/netease-music-gpui/netease-music-gpui` | 程序（`%{_libdir}` 随发行版而定，openSUSE 是 `/usr/lib`） |
+| `/usr/lib64/netease-music-gpui/assets/` | 资源目录 |
+| `/usr/bin/netease-music-gpui` | 指向程序的软链 |
+| `/usr/share/applications/netease-music-gpui.desktop` | 桌面入口（`Icon` 用图标名，不用绝对路径） |
+| `/usr/share/icons/hicolor/{128x128,256x256}/apps/netease-music-gpui.png` | 图标 |
+
+依赖 `alsa-lib` 和 `vulkan-loader`，`dnf install` 会自动从仓库拉。桌面入口和图标缓存在安装/卸载时自动刷新。
+
+卸载：`sudo dnf remove netease-music-gpui`（数据目录 `~/.local/share/netease-music-gpui/` 不动，登录 Cookie 还在）。
+
+**手装和 RPM 别并存**：之前手动放到 `~/apps/netease-music-gpui/` 的那份不会自动消失，`~/.local/bin/netease-music-gpui` 软链也还指向旧副本，PATH 上会同时存在两个可执行文件。切到 RPM 时先清掉手装的那份：
+
+```bash
+rm -rf ~/apps/netease-music-gpui ~/.local/bin/netease-music-gpui
+```
 
 ### macOS
 
@@ -142,3 +165,10 @@ netease-music-gpui/
 
   若仍是旧空白，是 dock/启动器缓存了旧图标，注销重登（X11 下 `Alt+F2` 输入 `r`）或取消收藏再重新收藏即可。
   确认图标名是否已进缓存：`grep -a -c netease-music-gpui ~/.local/share/icons/hicolor/icon-theme.cache`。
+
+- **RPM 没有签名**：仓库没有发布 GPG 密钥，RPM 是本地 `rpmbuild` 打出来的，不带签名。
+  `dnf install ./xxx.rpm` 装本地文件默认不校验签名；如果报签名相关的错，加 `--nogpgcheck`。
+- **RPM 与手动安装会并存**：RPM 装在 `/usr/lib64/netease-music-gpui/` 并提供 `/usr/bin/netease-music-gpui`，
+  手动安装的那份还在 `~/apps/netease-music-gpui/`，桌面入口也会同时存在
+  `~/.local/share/applications/netease-music-gpui.desktop` 和 `/usr/share/applications/netease-music-gpui.desktop`。
+  换安装方式前先把旧的清掉，避免 PATH 和启动器里出现两个版本。

@@ -51,6 +51,15 @@ sudo dnf install ./tmp/chat-agent-<版本>.x86_64.rpm
 dnf 会自己识别成「升级同一个包」。升级前先退出正在运行的 ChatAgent，
 否则装到一半会报文件被占用。
 
+**下载走本机 Clash 代理**（直连 GitHub Release 会超时，详见下面「注意」和 `docs/mirrors.md`）：
+
+```bash
+curl -fL -x http://127.0.0.1:<代理端口> -C - \
+  -o tmp/chat-agent/chat-agent-<版本>.x86_64.rpm \
+  "https://github.com/bougieL/chat-agent-releases/releases/download/v<版本>/chat-agent-<版本>.x86_64.rpm"
+sudo dnf install ./tmp/chat-agent/chat-agent-<版本>.x86_64.rpm
+```
+
 #### 更新（AppImage 方式）
 
 AppImage 就地替换，不用装包：
@@ -91,6 +100,10 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
 ## 注意
 
 - 升级前先退出正在运行的 ChatAgent，否则安装器覆盖不了正在占用的文件。
+- **rpm 升级时不用先退出 ChatAgent**（2026-11-25 实测）：带着运行中的实例执行
+  `dnf install ./chat-agent-<新版本>.x86_64.rpm` **不会报文件被占用**，
+  rpm 是用 rename 替换文件，运行中的进程继续用旧的 inode，跑的还是旧代码。
+  所以升级完要重启 ChatAgent 才算真正升级到新版本。
 - Electron 应用用 AppImage 运行时，文件本身要可执行（`chmod +x`），首次启动可能会被 AppArmor/flatpak 之类的沙箱拦一下。
 - `latest-linux.yml` 里的 sha512 只对 AppImage 有效，对 `.deb` 无效（记录的大小和哈希都对不上实际发布
   的 deb，估计是打包后重传过的）。校验 deb 别拿 yml 比，直接用 `dpkg-deb -I <包>` 看 Version 对不对。
@@ -118,8 +131,17 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
   `Get "https://api.github.com/repos/<owner>/<repo>/releases/tags/<tag>": EOF`。
   这是 GitHub API 侧的临时故障，**重跑同一条命令通常就成功了**，不用换下载方式
   （curl 直连 release 资产也可以，但 `gh release download` 更稳，它自带重试）。
-- **本机状态（2026-11-21 核实）**：Fedora 45 / amd64，**走 rpm 路线**（不是 deb、不是 AppImage）：
-  - `rpm -q chat-agent` → `chat-agent-1.46.0-1.x86_64`（2026-11-15 发布，当前最新）
+- **直连 GitHub Release 下载会超时或慢到没法用**（2026-11-25 实测）：
+  `gh release download` 下到 34 MB 就报
+  `read tcp 198.18.x.x:35098->198.18.x.y:443: read: connection timed out`，
+  重试又报 `TLS handshake timeout` / `stream error: stream ID 1; PROTOCOL_ERROR`；
+  换 `curl` 直连虽然不报错，速度只有 **8 KB/s**（94 MB 要 3 小时）。
+  原因是本机 Clash Verge 开着 fake-ip + TUN，直连 GitHub 走的是当前不通/极慢的节点。
+  **走本地 Clash mixed 端口就正常**：同一文件 **1.4 MB/s，63 秒下完 94 MB**。
+  下载时带上 `-x http://127.0.0.1:<代理端口>`，并用 `-C -` 断点续传，重试不用从头下。
+  代理端口见 `docs/mirrors.md`（「GitHub 下载」一节）。
+- **本机状态（2026-11-25 核实）**：Fedora 45 / amd64，**走 rpm 路线**（不是 deb、不是 AppImage）：
+  - `rpm -q chat-agent` → `chat-agent-1.48.0-1.x86_64`（2026-11-25 发布，当前最新）
   - 程序装在 `/opt/ChatAgent/`，主程序 `/opt/ChatAgent/chat-agent`
   - 桌面项：`/usr/share/applications/chat-agent.desktop`（`Exec=/opt/ChatAgent/chat-agent %U`）
   - 图标：`/usr/share/icons/hicolor/*/apps/chat-agent.png`

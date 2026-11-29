@@ -16,6 +16,7 @@ GNOME Boxes 本身没有安卓模板，跑安卓要么自己导入 Android-x86 �
 | SELinux 本地模块 `binder_spc` | 手工编译安装 | 补 A15+ 需要的 binder 规则；A13 不需要但留着无害 |
 | `persist.waydroid.multi_windows=true` | waydroid prop | 每个安卓应用一个独立 Wayland 窗口 |
 | `adb`（android-tools） | Fedora 官方源（rpm） | PATH 上是 `/usr/bin/adb`；A13 无坑 3，直接连 |
+| ARM 转译层 `libndk_translation` | 社区预编译（supremegamers / Crossbreeder） | 装进 `/system` overlay，装 arm64-only 应用用，见「ARM 转译」一节 |
 
 - 容器服务已开机自启：`systemctl is-enabled waydroid-container` → enabled。
 - **会话不自启**：登录后要手动 `waydroid session start`，安卓窗口才会出来。
@@ -75,6 +76,8 @@ waydroid status                                          # 容器/会话状态�
 sudo grep -E "system_ota|vendor_ota" /var/lib/waydroid/waydroid.cfg   # 镜像 OTA 通道
 sudo semodule -l | grep binder_spc                       # SELinux 补丁模块
 waydroid prop get persist.waydroid.multi_windows         # 多窗口开关
+sudo waydroid shell -- getprop ro.dalvik.vm.native.bridge # ARM 转译层（见下节）
+sudo ls /var/lib/waydroid/overlay/system/lib64/          # 转译层文件
 ```
 
 ## 安装（全新装，当前为官方 A13）
@@ -181,8 +184,143 @@ adb 连接（IP 从 `waydroid status` 的 `IP address` 行现取）：
 
 ```bash
 adb connect <waydroid-ip>:5555
-adb shell getprop ro.build.version.release    # 应输出 17
+adb shell getprop ro.build.version.release    # 应输出 13（A13 镜像）
 ```
+
+## ARM 转译（arm64 应用）
+
+官方 x86_64 镜像只认 x86/x86_64 原生库（`ro.product.cpu.abilist=x86_64,x86`），
+微信、KakaoTalk 这类**只发 arm64 原生库**的应用装不上（见坑 11）。
+解决办法是给容器加 Google 的 `libndk_translation`（NDK translation）：ART 把 arm64
+的 `.so` 通过 native bridge 转译成 x86_64 再加载。
+
+组件取自社区预编译仓库（Crossbreeder 用的那份）：
+
+- 仓库：<https://github.com/supremegamers/vendor_google_proprietary_ndk_translation-prebuilt>
+- 分支 `chromeos_zork`（commit `68734c5255`）= **Android 13**（指纹 `zork:13`），
+  和本机的 lineage-20 / A13 对应；仓库里另有 `11arm_12arm64`、`11arm_13arm64`
+  两个分支对应更老的安卓版本。
+- 下载：<https://github.com/supremegamers/vendor_google_proprietary_ndk_translation-prebuilt/archive/68734c52556d3d7a6db34c603dd9276915c29f2f.zip>
+  （md5 `0b2207c490fcb400aa5c87fcf0d52d38`）
+
+### 一、文件：装进 /system 的 overlay
+
+waydroid 的 `mount_overlays = True` 时，`/var/lib/waydroid/overlay/system` 作为
+`/system` 的 overlay 下层，容器里就能看到新增文件——**不用改镜像文件本身**。
+解压后把 `prebuilts/` 整个目录拷进去（`prebuilts/bin` → `/system/bin`，
+`prebuilts/lib` → `/system/lib`，`prebuilts/lib64` → `/system/lib64`，
+`prebuilts/etc` → `/system/etc`）：
+
+```bash
+cd <解压目录>/vendor_google_proprietary_ndk_translation-prebuilt-*
+sudo mkdir -p /var/lib/waydroid/overlay/system
+sudo cp -a prebuilts/. /var/lib/waydroid/overlay/system/
+sudo chown -R root:root /var/lib/waydroid/overlay/system
+sudo find /var/lib/waydroid/overlay/system -type d -exec chmod 755 {} +
+sudo find /var/lib/waydroid/overlay/system/bin -type f -exec chmod 755 {} +
+sudo find /var/lib/waydroid/overlay/system/lib /var/lib/waydroid/overlay/system/lib64 \
+     -type f -exec chmod 644 {} +
+sudo find /var/lib/waydroid/overlay/system/etc -type f -exec chmod 644 {} +
+```
+
+容器里 SELinux 是关的（`getenforce` → `Disabled`），宿主上的文件标签不用管。
+
+### 二、属性：写进 waydroid.cfg 的 [properties]
+
+`ro.*` 属性必须在 zygote 起来之前设好。waydroid 启动容器时会把
+`waydroid.cfg` 的 `[properties]` 合并进 `/var/lib/waydroid/waydroid_base.prop`，
+容器 init 再导入 `/vendor/waydroid.prop`，时机早于 zygote，所以这样写有效：
+
+```ini
+[properties]
+ro.product.cpu.abilist = x86_64,x86,arm64-v8a,armeabi-v7a,armeabi
+ro.product.cpu.abilist32 = x86,armeabi-v7a,armeabi
+ro.product.cpu.abilist64 = x86_64,arm64-v8a
+ro.dalvik.vm.native.bridge = libndk_translation.so
+ro.enable.native.bridge.exec = 1
+ro.vendor.enable.native.bridge.exec = 1
+ro.vendor.enable.native.bridge.exec64 = 1
+ro.ndk_translation.version = 0.2.3
+ro.dalvik.vm.isa.arm = x86
+ro.dalvik.vm.isa.arm64 = x86_64
+```
+
+**改完 cfg 还要重新生成 `waydroid_base.prop`**——它平时不会重生成（只有
+`waydroid init` / `waydroid upgrade` 会），不补这一步新属性不生效：
+
+```bash
+sudo python3 - <<'EOF'
+props = {
+ "ro.product.cpu.abilist": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+ "ro.product.cpu.abilist32": "x86,armeabi-v7a,armeabi",
+ "ro.product.cpu.abilist64": "x86_64,arm64-v8a",
+ "ro.dalvik.vm.native.bridge": "libndk_translation.so",
+ "ro.enable.native.bridge.exec": "1",
+ "ro.vendor.enable.native.bridge.exec": "1",
+ "ro.vendor.enable.native.bridge.exec64": "1",
+ "ro.ndk_translation.version": "0.2.3",
+ "ro.dalvik.vm.isa.arm": "x86",
+ "ro.dalvik.vm.isa.arm64": "x86_64",
+}
+path = "/var/lib/waydroid/waydroid_base.prop"
+lines = [l.strip() for l in open(path) if l.strip()]
+for k, v in props.items():
+    lines = [l for l in lines if not l.startswith(k + "=")]
+    lines.append(f"{k}={v}")
+open(path, "w").write("\n".join(lines) + "\n")
+EOF
+```
+
+`waydroid.cfg` 保持 644（坑 1）。
+
+### 三、冷启动容器
+
+属性和文件都只在上电时读，改完要冷启动：
+
+```bash
+waydroid session stop
+sudo systemctl stop waydroid-container
+sudo systemctl start waydroid-container
+waydroid session start
+```
+
+### 四、验证
+
+```bash
+sudo waydroid shell -- getprop ro.dalvik.vm.native.bridge   # libndk_translation.so
+sudo waydroid shell -- getprop ro.product.cpu.abilist       # 里有 arm64-v8a
+sudo waydroid shell -- ls /proc/sys/fs/binfmt_misc/          # arm64_dyn arm64_exe arm_dyn arm_exe
+```
+
+`binfmt_misc` 那四个条目由 overlay 带进去的 `/system/etc/init/ndk_translation.rc`
+在 `early-init` 注册，少了它们 arm 可执行文件不会被交给转译器。
+
+#### 11. arm64-only 应用装不上：INSTALL_FAILED_NO_MATCHING_ABIS
+
+- **现象**：`pm install` / `adb install` 微信这类 APK 报
+  `Failure [INSTALL_FAILED_NO_MATCHING_ABIS]`；强行装上则一启动就
+  `UnsatisfiedLinkError` 或闪退。
+- **原因**：官方 APK 只带 `lib/arm64-v8a`（微信、企微这类还用了 Flutter），
+  而 x86_64 镜像的 `ro.product.cpu.abilist` 只有 `x86_64,x86`，
+  PackageManager 找不到能用的 ABI，直接拒装。
+- **解决**：装 ARM 转译层（见上面「ARM 转译」一节）。装完
+  `ro.product.cpu.abilist` 里含 `arm64-v8a`，PackageManager 就会选中 arm64 库，
+  由 ART 的 native bridge 转译执行。验证：
+
+```bash
+sudo waydroid shell -- dumpsys package <包名> | grep primaryCpuAbi
+# primaryCpuAbi=arm64-v8a
+```
+
+## 更新
+
+转译层是「文件 + 属性」，跟镜像版本无关：
+
+- `waydroid upgrade` 升级镜像后 overlay 里的文件还在，但 `waydroid_base.prop`
+  会被重写 → 按上面第二步把属性重新补一遍。
+- 换安卓大版本（A13 → A17）时，Android 13 那份预编译包**不能直接用**，
+  要另找对应版本的 `ndk_translation` 预编译（Crossbreeder 仓库按安卓版本分支，
+  本仓库目前只到 Android 13）。
 
 ## 坑记录
 
@@ -287,6 +425,17 @@ adb connect <waydroid-ip>:5555
 ```
 
 公钥在宿主 data 分区上持久保存，之后 adbd 重启也不用再注入。
+
+**注意**：adbd 只在启动时读一次 `/data/misc/adb/adb_keys`。注入公钥后必须让它
+重启，否则它照样弹「允许 USB 调试吗」授权框，adb 一直 `unauthorized`：
+
+```bash
+sudo waydroid shell -- stop adbd
+sudo waydroid shell -- start adbd
+```
+
+或者干脆重启容器（`waydroid session stop` + 重启 `waydroid-container` + `session start`）。
+重启后 `adb devices` 应显示 `device` 而不是 `unauthorized`。
 
 ### 5. 镜像下载慢（SourceForge）
 
@@ -460,10 +609,14 @@ upgrade 只在同大版本内推进（A17 的 QPR 之类）。注意两点：
   坑 3 的 adbd 问题照旧，重启后按坑 3 恢复。
 - `binder_spc` SELinux 模块不受包/镜像升级影响，装一次管所有版本；
   若升级后 `ausearch -m avc -ts boot` 冒出新规则缺失，按坑 2 的格式补 `.te` 重装。
+- upgrade 会重写 `waydroid_base.prop`，ARM 转译层的属性也会被抹掉，
+  按「ARM 转译」一节第二步重新补一遍并冷启动容器。
 
 ## 注意
 
 - VANILLA 镜像无 Google Play / GApps，装应用走 `adb install`、FDroid 或直接拷 APK。
+- 只发 arm64 原生库的应用（微信、KakaoTalk 等）必须先装 ARM 转译层，
+  否则装不上或装上就崩（坑 11）。
 - WayDroid-ATV 是社区构建，非 waydroid 官方；对镜像来源有顾虑就用官方 A13 通道
   （`https://ota.waydro.id` 的 lineage VANILLA），装法相同，且不踩坑 2 / 坑 3。
 - `/var/lib/waydroid/waydroid.cfg` 保持 644（坑 1）。

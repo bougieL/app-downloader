@@ -51,7 +51,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 | [Convey](docs/convey.md) | gitlab.gnome.org/donnybeelo/convey | 桌面客户端（邮件） |
 | [GNOME 扩展](docs/gnome-extensions.md) | extensions.gnome.org（非 GitHub Release） | 桌面增强 |
 | [GNOME Tweaks](docs/gnome-tweaks.md) | Fedora 官方包（dnf） | 桌面设置 |
-| [Waydroid](docs/waydroid.md) | Fedora 官方包 + WayDroid-ATV 社区镜像（非 GitHub Release） | Android 容器 |
+| [Waydroid](docs/waydroid/README.md) | Fedora 官方包 + WayDroid-ATV 社区镜像（非 GitHub Release） | Android 容器 |
 
 非应用类的文档：
 
@@ -66,6 +66,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 
 - `docs/tv/`：电视端应用（Aerial TV、Moonlight、SmartTube 等）。
 - `docs/games/`：游戏相关（[Steam](docs/games/steam.md) 的音频链路与爆音修复等）。
+- `docs/waydroid/`：Waydroid 安卓容器（[README](docs/waydroid/README.md) 讲宿主、镜像和 ARM 转译层）。
 - `docs/pc-games/`：PC 上的主机游戏模拟器与游戏移植（[Lichii](docs/pc-games/lichii.md) 的 Release 资产规则与安装、[TotK Recomp](docs/pc-games/totk-recomp.md) 的 Setup 安装器与更新、[Savage Wind Recomp](docs/pc-games/botw-recomp.md) 与 [Longshot](docs/pc-games/longshot.md) 的静态重编译版）。
 
 个别项目不走 GitHub Release：Herdr CLI 同时提供安装脚本、brew、mise 等方式，

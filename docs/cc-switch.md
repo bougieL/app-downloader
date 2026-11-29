@@ -42,7 +42,8 @@ sudo dnf install ./CC-Switch-v<版本>-Linux-x86_64.rpm
 ## 注意
 
 - 切换服务商配置会直接改写各工具的配置文件（`~/.claude/settings.json` 等），升级前确认没有未提交的重要改动。
-- 升级前先退出正在运行的 CC Switch。
+- **升级时不要关闭正在运行的实例**（用户约定，2026-11-28）：直接覆盖安装即可，
+  运行中的进程继续用旧文件（rpm/dpkg 替换的是磁盘上的 inode），升级完手动重启应用换到新版。
 
 - **`gh release download` 偶尔会下出截断的 deb**：`dpkg-deb -I <包>` 还能正常读出 Version，
   但 `apt install` 报「错误： 归档文件中成员文件头无效」。校验要连数据段一起验：
@@ -58,6 +59,11 @@ sudo dnf install ./CC-Switch-v<版本>-Linux-x86_64.rpm
   `dpkg -l cc-switch` 显示 4.0.30（从 4.0.28 升级），装在 `/usr/bin/cc-switch`，
   桌面项 `/usr/share/applications/CC Switch.desktop`。
   升级前需要 `pkill -x cc-switch` 关掉运行中的实例，否则 deb 覆盖不了被占用的文件。
+- **本机状态（2026-11-28 核实，Fedora 那台）**：Fedora 45 (Workstation) / x86_64，
+  `sudo dnf install ./CC-Switch-v4.0.44-Linux-x86_64.rpm` 从 4.0.37 升到 4.0.44，
+  `rpm -q cc-switch` 显示 `cc-switch-4.0.44-1.x86_64`，装在 `/usr/bin/cc-switch`。
+  dnf5 事务末尾出现 `Warning: Pending offline transaction has been invalidated.`
+  —— 是本地事务把之前排队等待重启执行的离线事务作废了，与本次安装无关，想重启排队的跑 `dnf5daemon-server`。
 - **本机状态（2026-11-18 核实，另一台机器）**：Fedora 45 (Workstation) / x86_64，
   `sudo dnf install ./CC-Switch-v4.0.35-Linux-x86_64.rpm` 装的 rpm，
   `rpm -q cc-switch` 显示 `cc-switch-4.0.35-1.x86_64`，装在 `/usr/bin/cc-switch`，

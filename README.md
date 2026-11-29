@@ -27,6 +27,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 | [CC Switch](docs/cc-switch.md) | farion1231/cc-switch | 桌面客户端 |
 | [Zed](docs/zed.md) | zed-industries/zed | 桌面客户端 |
 | [Wake](docs/wake.md) | iAmCorey/Wake | 桌面客户端 |
+| [PiliPlus](docs/piliplus.md) | bggRGjQaUbCoE/PiliPlus | 桌面客户端（B 站第三方客户端，原生渲染非 WebView） |
 | [网易云音乐 GPUI](docs/netease-music-gpui.md) | bougieL/netease-music-gpui | 桌面客户端 |
 | [ChatAgent](docs/chat-agent.md) | bougieL/chat-agent-releases | 桌面客户端 |
 | [Tessera](docs/tessera.md) | bougieL/terminal-manager-releases | 桌面客户端 |
@@ -50,6 +51,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 | [Convey](docs/convey.md) | gitlab.gnome.org/donnybeelo/convey | 桌面客户端（邮件） |
 | [GNOME 扩展](docs/gnome-extensions.md) | extensions.gnome.org（非 GitHub Release） | 桌面增强 |
 | [GNOME Tweaks](docs/gnome-tweaks.md) | Fedora 官方包（dnf） | 桌面设置 |
+| [Waydroid](docs/waydroid.md) | Fedora 官方包 + WayDroid-ATV 社区镜像（非 GitHub Release） | Android 容器 |
 
 非应用类的文档：
 

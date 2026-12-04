@@ -5,8 +5,8 @@
 
 | 包名 | 仓库 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| `rocks.aston.hongguotv` | [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) | 0.2.185 | 1654★，最活跃，多端（TV/webOS/Mac/Win/Linux） |
-| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.1（build 68） | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
+| `rocks.aston.hongguotv` | [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) | 0.2.187 | 1654★，最活跃，多端（TV/webOS/Mac/Win/Linux） |
+| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.1+68 | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
 | `dev.miniact.nativeapp` | [xy6176/miniact-tv](https://github.com/xy6176/miniact-tv) | 1.2.0（versionCode 70） | 无广告，遥控追剧/选集/续播；正式版已改成 v1.1 / v1.2 这种版本号 |
 
 三个包名互不相同，可共存。版本号截至 2026-11-28 更新。
@@ -42,14 +42,14 @@ adb connect <电视IP>:5555
 ```bash
 cd tmp/hongguo-tv
 mkdir -p sums/aston sums/jycao2 sums/miniact
-gh release download v0.2.185 --repo aston314/hongguo-tv-releases \
-  --pattern 'hongguo-tv-0.2.185.apk' --clobber
+gh release download v0.2.187 --repo aston314/hongguo-tv-releases \
+  --pattern 'hongguo-tv-0.2.187.apk' --clobber
 gh release download kotlin-v0.37.1-build.68 --repo jycao2/hongguoTV-updates \
   --pattern '*.apk' --clobber
 gh release download v1.2 --repo xy6176/miniact-tv \
   --pattern 'MiniAct-1.2.0-70.apk' --clobber
 # 校验文件分家放各自的子目录
-gh release download v0.2.185 --repo aston314/hongguo-tv-releases \
+gh release download v0.2.187 --repo aston314/hongguo-tv-releases \
   --pattern 'SHA256SUMS.txt' --dir sums/aston --clobber
 gh release download kotlin-v0.37.1-build.68 --repo jycao2/hongguoTV-updates \
   --pattern 'SHA256SUMS' --dir sums/jycao2 --clobber
@@ -59,7 +59,7 @@ gh release download v1.2 --repo xy6176/miniact-tv \
 sha256sum -c sums/aston/SHA256SUMS.txt
 sha256sum -c sums/jycao2/SHA256SUMS
 sha256sum -c sums/miniact/SHA256SUMS.txt
-adb install -r hongguo-tv-0.2.185.apk
+adb install -r hongguo-tv-0.2.187.apk
 adb install -r 'hongguotv-kotlin-0.37.1-android8.apk'
 adb install -r MiniAct-1.2.0-70.apk
 ```
@@ -101,20 +101,20 @@ yes | "$SDKMANAGER" --sdk_root="$SDK" "build-tools;35.0.0"
 | `hongguo-tv-mpv-<ver>.apk` | 内置 mpv 播放器版（体积约 2 倍） |
 
 APK 是多 ABI 通用包（lib 下含 armeabi-v7a / arm64-v8a / x86_64），32 位电视不用挑。
-versionName 与 release tag 对应（v0.2.185 → 0.2.185）。SHA256 校验文件为 `SHA256SUMS.txt`。
+versionName 与 release tag 对应（v0.2.187 → 0.2.187）。SHA256 校验文件为 `SHA256SUMS.txt`。
 
 ## 安装与更新（adb）
 
 ```bash
-gh release download v0.2.185 --repo aston314/hongguo-tv-releases --pattern 'hongguo-tv-0.2.185.apk' --dir tmp/hongguo-tv --clobber
+gh release download v0.2.187 --repo aston314/hongguo-tv-releases --pattern 'hongguo-tv-0.2.187.apk' --dir tmp/hongguo-tv --clobber
 sha256sum -c tmp/hongguo-tv/SHA256SUMS.txt   # 只校验下载的那行
 adb connect <电视IP>:5555
-adb install -r tmp/hongguo-tv/hongguo-tv-0.2.185.apk
+adb install -r tmp/hongguo-tv/hongguo-tv-0.2.187.apk
 ```
 
 查当前版本：`adb shell dumpsys package rocks.aston.hongguotv | grep versionName`。
 
-- 包名：`rocks.aston.hongguotv`（versionName 与 tag 对应，v0.2.185 → 0.2.185）
+- 包名：`rocks.aston.hongguotv`（versionName 与 tag 对应，v0.2.187 → 0.2.187）
 - 实测小米 MiTV-MFTR0（Android 14，armeabi-v7a）安装并启动正常（2026-11）。
 
 ## jycao2 / MiniAct 版（安装与更新）
@@ -128,6 +128,8 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
 ```
 
 - jycao2 版包名 `com.hongguotv.nativeapp`，apk 文件名带 `-android8`（minSdk 26），
+  **文件名里可能没有 build 号**（`hongguotv-kotlin-0.37.1-android8.apk` 就是 0.37.1+68），
+  别用文件名拼版本号，装完查 `versionName` / `versionCode`；
   纯 Kotlin 无 native 库，任意 ABI 通用；release 附 `SHA256SUMS`。
 - MiniAct 包名 `dev.miniact.nativeapp`，minSdk 19。
 - 2026-11-08 首装 jycao2 版时报 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`（签名不匹配）：
@@ -191,10 +193,10 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
 ## 本机状态（2026-11-28 更新）
 
 - 电视：小米 MiTV-MFTR0，Android 14，无线调试开着（端口 5555）。
-- 更新前装的是 0.2.182 / 0.35.0+65 / 1.2.0，
-  更新后：**0.2.185 / 0.37.0+67 / 1.2.0（MiniAct 无新版本）**。
+- 更新前装的是 0.2.185 / 0.37.0+67 / 1.2.0，
+  更新后：**0.2.187 / 0.37.1+68 / 1.2.0（MiniAct 无新版本）**。
   两个更新的包都是 `adb install -r` 成功，数据保留；aston314 版装完已启动验证。
-  （jycao2 家在 11-28 晚又发了 `kotlin-v0.37.1-build.68`，电视上还没装，见上表版本列。）
+- 电视的 IP 又变了（11-28 是 `.107`，12-03 是 `.105`），每次现查。
 - 下载的 APK 放在 `tmp/hongguo-tv/`（按 AGENTS.md，临时文件放项目里的 `tmp/`），
   SHA256 全部用 release 里的 `SHA256SUMS` / `SHA256SUMS.txt` 校验过。
 - 查版本：`adb shell dumpsys package <包名> | grep -E 'versionName|versionCode'`。

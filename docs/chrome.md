@@ -236,22 +236,26 @@ gdbus monitor --session --dest org.freedesktop.portal.Desktop \
 
   仓库目录 `google-chrome/google-chrome/` 里**只有带版本号的 rpm**，没有 `current` 软链接。
 
-## 本机状态（2026-11-21 装 / 同日复查）
+## 本机状态（2026-11-21 装 / 2026-11-28 升级到 158.0.8127.88）
 
 - Fedora 45 (Workstation) / x86_64。
-- **官方 rpm 装的是**，版本 **158.0.8127.36-1**（`rpm -q google-chrome-stable`），
+- **官方 rpm 装的是**，版本 **158.0.8127.88-1**（`rpm -q google-chrome-stable`，
+  2026-11-28 从 158.0.8127.36-1 升级而来），
   装在 `/opt/google/chrome/`，桌面项 `com.google.Chrome.desktop`。
-- 仓库文件 `/usr/share/dnf5/repos.d/google-chrome.repo` **走官方源**，
-  `baseurl=https://dl.google.com/linux/chrome/rpm/stable/x86_64`，`enabled=1`，
+- 仓库文件走官方源，`baseurl=https://dl.google.com/linux/chrome/rpm/stable/x86_64`，
   `gpgkey=https://dl.google.com/linux/linux_signing_key.pub`（官方公钥，本机直连可下）。
-  - 复查时发现这个文件一度是官方地址 + `enabled=0`（装失败后被禁用的状态），
+  - **本机有两个同名仓库文件，只有一个是生效的**：
+    - `/usr/share/dnf5/repos.d/google-chrome.repo` → `enabled=0`（装的时候留下的禁用状态）
+    - `/etc/yum.repos.d/google-chrome-stable.repo` → `enabled=1`（**真正在用的就是这个**）
+    两个文件内容几乎一样、名字只差后缀，`cat` 错了文件会以为更新通路是断的。
+  - 复查时发现生效文件一度是官方地址 + `enabled=0`（装失败后被禁用的状态），
     也就是**装好了但更新通路是断的**——`dnf update google-chrome-stable` 会说找不到包。
     改回 `enabled=1` 后 `dnf list --showduplicates google-chrome-stable` 正常列出全部版本。
   - 官方源不通时才换阿里云镜像（见上面「国内网络」一节），换法也记在那一节里。
 - Google 公钥已导入 rpm keyring，副本在 `/etc/pki/rpm-gpg/GOOGLE-CHROME.gpg`。
 - Widevine 在 `/opt/google/chrome/WidevineCdm/_platform_specific/linux_x64/`。
 - SUID helper 正常：`/opt/google/chrome/chrome-sandbox` 是 `rwsr-xr-x`。
-- 官方源上最新的 rpm 就是 `158.0.8127.36-1`，即已装版本，**没有可更新的**。
+- 官方源上最新的 rpm 就是 `158.0.8127.88-1`，即已装版本，**没有可更新的**。
 - 2026-11-21 因「不跟随系统深浅色」重装过一次（`sudo dnf reinstall google-chrome-stable`），
   版本没变（官方源上仍是这个版本），**问题依旧**——见上面「跟随系统深色/浅色主题（Linux）」一节。
 - **没装 flatpak 版**：flatpak 版本体要从 `dl.google.com` 拉官方 deb，
@@ -264,4 +268,18 @@ gdbus monitor --session --dest org.freedesktop.portal.Desktop \
   首次执行还会弹出交互式确认「Is this ok [y/N]」。这跟 Chrome 无关，是 Tailscale 源的 key 缺失，
   但会干扰 dnf 输出和非交互脚本——跑之前加 `dnf -y`。
   详见 `docs/mirrors.md`。
+
+- **官方源下载大文件会中途断流，但 dnf 会自己重试拉全**（2026-11-28 实测）：
+  458 MB 的 rpm 下载到 100% 时报
+  ```
+  Curl error (56): Failure when receiving data from the peer for
+  https://dl.google.com/linux/chrome/rpm/stable/x86_64/google-chrome-stable-158.0.8127.88-1.x86_64.rpm
+  [OpenSSL SSL_read: OpenSSL/4.0.3: error:0A000126:SSL routines::unexpected eof while reading, errno 0]
+  ```
+  看着像失败，但紧接着就打印了 `[1/1] 总计 100%`，事务正常执行完——**别中途 Ctrl-C**，
+  否则白等 6 分钟。真正判断成功与否看最后是不是 `完成！`，以及 `rpm -q google-chrome-stable` 的版本号。
+
+- **`Warning: A pending offline transaction initiated by the following command will be invalidated: dnf5daemon-server`**
+  是 dnf5 后台事务缓存被本次操作清掉的无害提示，不是错误。
+  提示跑 `dnf5daemon-server` 只是重新调度后台事务，可忽略。
 

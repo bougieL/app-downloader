@@ -9,8 +9,9 @@
 配 Vulkan 渲染器。**release 里不含游戏数据，也不含任何从游戏派生的代码**：
 安装器在玩家自己的机器上把游戏编译出来。
 
-上游每两三天出一个新版本（2026-11 时已到 v0.3.13），
+上游每两三天出一个新版本（2026-12 时已到 v0.5.1，另有 v0.5.2-rc1/rc2 候选版），
 **每个版本都是完整的 Setup 安装器**（Linux 是 AppImage，Windows 是 zip）。
+rc 版上游自己说是「测试构建，不是默认下载」，正式版没出之前用正式版。
 
 ## Release 资产
 
@@ -22,9 +23,14 @@
 
 **注意资产命名在版本间变过**：v0.3.1 是 `TotK-Setup-0.3.1-x86_64.AppImage`（版本号在中间），
 v0.3.13 改成了 `TotK-Setup-x86_64-0.3.13-linux.AppImage`（版本号在后面、多了 `-linux`），
-v0.4.1 又变回 `TotK-Setup-0.4.1-x86_64.AppImage`（版本号在前面、没有 `-linux`）。
+v0.4.1 以后又变回 `TotK-Setup-0.4.1-x86_64.AppImage`（版本号在前面、没有 `-linux`）。
 写脚本别把旧命名硬编码进去，下 release 先看资产列表：
 `gh api repos/valentderah/totk-pc-recomp/releases --jq '.[0].assets[].name'`。
+
+**PGO 版 AppImage**：从 v0.5.0 起 Linux 有两个 AppImage，普通版和文件名多 `-pgo` 的 PGO 版。
+PGO 版是**安装器本身**用 profile-guided optimization 编的（Windows 上 PGO 能多 6-12% FPS，
+Linux 上上游说没人对比过），另外还有普通版和 Windows zip。
+**v0.5.2-rc2 起只发 PGO 版一个 AppImage**，普通版没有了。
 
 ## 安装（按平台）
 
@@ -117,21 +123,28 @@ python -m installer --base <本体> --update <更新包> --keys <prod.keys> --la
 - **准备 shader**：runtime 变了就要重做，约 4 分钟（1.5GB 缓存）。
 - **存档**：保留。1.2.1 和 1.4.3 的存档互转（1.4.3 加载时转换 1.2.1 的存档）。
 
-更新步骤：
+更新步骤（**先看资产名**，别照抄旧命名）：
 
 ```bash
+# 0. 看这一版有哪些资产
+gh api repos/valentderah/totk-pc-recomp/releases/tags/<新tag> --jq '.assets[].name'
+
 # 1. 下载新版安装器
 gh release download <新tag> --repo valentderah/totk-pc-recomp \
-  --pattern 'TotK-Setup-x86_64-<新版本>-linux.AppImage' --dir tmp/totk --clobber
+  --pattern 'TotK-Setup-<新版本>-x86_64.AppImage' --dir tmp/totk --clobber
 
-# 2. 解出 Setup 目录（AppImage 里的安装器目录，后面 rebuild 模式要用）
-chmod +x tmp/totk/TotK-Setup-x86_64-<新版本>-linux.AppImage
-#    解压到 ~/.local/opt/totk-setup/TotK-Setup-<新版本>/
+# 2. 解出 Setup 目录（**永久位置**，后面 rebuild 模式要用）
+chmod +x tmp/totk/TotK-Setup-<新版本>-x86_64.AppImage
+cd tmp/totk && ./TotK-Setup-<新版本>-x86_64.AppImage --appimage-extract
+mv squashfs-root ~/.local/opt/totk-setup/TotK-Setup-<新版本>/
 
 # 3. 在旧安装目录上跑新安装器（只需要 --dest）
 cd ~/.local/opt/totk-setup/TotK-Setup-<新版本>
-python -m installer --dest <游戏安装目录>
+./python/bin/python3 -m installer --dest <游戏安装目录> --lang <语言>
 ```
+
+安装器自带 `python/`（3.14）和 `bin/hactool`，**不用系统装 Python 或 .NET**。
+装完用 `totk --selftest` 验证：`selftest: passed (0 failures)`。
 
 **新版安装器目录要留着**：`build-cache/rebuild.txt` 里记的 rebuild 命令
 指向跑过的那一版 Setup 目录，mod 的 code cheat 重建需要它（`installer/gui.py --rebuild <安装目录>`）。
@@ -174,20 +187,37 @@ cp -a <游戏安装目录>/profile <游戏安装目录>/profile.bak
 
 ## 注意
 
-- **本机状态（2026-11-20 核实）**：Fedora 45 / amd64（12 核，有 AVX2+FMA，
+- **本机状态（2026-12-04 更新后）**：Fedora 45 / amd64（12 核，有 AVX2+FMA，
   走 **v3** 构建），AMD Radeon RX 9070（RADV），游戏装在一个独立挂载点的 `Games/TotK-Recomp` 下
   （挂载点路径按本机情况替换）。
-  **已从 v0.4.0（`0.4.0+7a37fc3`）更新到 v0.4.1（`0.4.1+6151ac4`）**，
-  更新实测 446 秒，`totk --selftest` 0 failures 通过。
-  Setup 目录 `~/.local/opt/totk-setup/TotK-Setup-0.4.1/`（**rebuild 依赖，不能删**），
+  **已从 v0.4.1（`0.4.1+6151ac4`）更新到 v0.5.1（`0.5.1+889da4e7`）**，
+  更新实测 738 秒，`totk --selftest` 0 failures 通过。
+  Setup 目录 `~/.local/opt/totk-setup/TotK-Setup-0.5.1/`（**rebuild 依赖，不能删**；
+  旧版本目录更新完可以删，本机已删掉 0.4.1 那份），
   安装日志 `~/.local/state/totk/totk-install.log`。
-- **本次更新实测各步耗时**（12 核，2026-11-20）：check 20 秒（校验 17GB romfs 哈希）、
-  fonts 跳过（`shared-fonts/` 已在）、**extract 跳过**（"current"）、
-  lift 44 秒、**compile 156 秒**、**prepare 225 秒**（46671 个 shader）、
-  pc_prompts / shapes / cleanup 各 0 秒。
+- **本次更新实测各步耗时**（12 核，2026-12-04，0.4.1 → 0.5.1）：
+  check 19 秒（校验 17GB romfs 哈希）、kit 0 秒、fonts 跳过（`shared-fonts/` 已在）、
+  **extract 跳过**（"current"）、lift 46 秒、**compile 352 秒**、**prepare 290 秒**（46671 个 shader）、
+  pc_prompts 30 秒、shapes / dlss（"current"）/ fsr / cleanup 各 0 秒。
   也就是说更新只需重编 + 重做 shader，不必重新解 17GB 游戏文件。
-- **更新前先备份了 `profile/` 和 `totk.ini`**（各留一份 `.bak-2026-11-20`），
+- **更新前先备份了 `profile/` 和 `totk.ini`**（各留一份 `.bak-2026-12-04`），
   更新后 `diff -r` 确认存档逐字节没变、`totk.ini` 逐字节相同。
+- **0.5.x 的新默认值（改完帧率不对先关这几个）**：`sync_ahead`（提前一帧，
+  关：Advanced 页「One frame ahead of the GPU」）、`host_checkpoint`（游戏线程更快让出核心，
+  关：「Quick core hand-over」）、`barrier_merge`（水面/贴花更少渲染 pass，
+  出现闪烁或方块：`[performance]` 里 `barrier_merge = 0`）。
+  0.5.0 起 AMD 上「跑 5-10 分钟后掉到 20-30 FPS」的 `addr_report = 0` 变通**不再需要**，
+  `rumble = 0` 变通同理。0.5.2-rc2 又新增一批默认关闭的实验项
+  （`bind_dirty` / `bind_inc` / `usnap_hint`），出 `-4`（device lost）时先把这三个关掉。
+- **0.5.x 多了一个 `kit` 步骤**：上游说安装器会把构建工具复制进游戏目录
+  （`build-kit` 0.6GB + `build-cache` 1.5GB），这样 code mod 重建不再依赖 Setup 目录。
+  但本机 0.5.1 更新时 `kit` 步骤 **0 秒**、游戏目录里**没有** `build-kit/`，
+  `build-cache/rebuild.txt` 里的路径**仍然指向** `~/.local/opt/totk-setup/TotK-Setup-0.5.1/`。
+  所以 Setup 目录照旧**不能删**，重建命令走它。
+- **0.5.x 新增 `--fsr` 安装选项**：下载 AMD 的 FSR 库（`scene_upscaler = fsr4` 用）。
+  AMD 显卡默认会勾选 FSR；本机 0.5.1 更新时 `fsr` 步骤 0 秒（跳过）。
+- **0.5.x 修了一堆 Linux 上的坑**：路径里有 `' ( ) " $` 或只差大小写的路径、
+  缺系统库时提前报出库名和对应包（Fedora / Debian / Arch）、插件 mod 在带空格或 `#` 的路径下能跑。
 - **`build-cache/rebuild.txt` 里的路径要指向 Setup 目录的永久位置**：
   安装器写的是**当时运行安装器的那份解压目录**，直接从临时目录跑的话，
   临时目录清掉后 mod 的 code cheat 重建就废了。

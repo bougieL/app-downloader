@@ -196,6 +196,19 @@ rpm -q opencode                     # 应报「未安装」（Debian 上用 dpkg
 opencode --version                  # CLI 应仍能输出版本
 ```
 
+**`dnf remove` 之后 `/opt/OpenCode` 还会留着**（2026-12-04 实测）：rpm 只删自己记录的文件，
+目录里剩下的空目录（`locales/`、`resources/`）没人管，`[ -e /opt/OpenCode ]` 仍然为真。
+确认里面没有文件（`sudo du -sh /opt/OpenCode` 显示 0）再手动清掉：
+
+```bash
+sudo rm -rf /opt/OpenCode
+```
+
+另外 `opencode` 这个 rpm 只装桌面端，它自带的 CLI 在 `/opt/OpenCode/resources/opencode-cli`，
+**随包一起被删掉**。如果机器上没另外装过 CLI（`command -v opencode` 无输出），
+卸载后就没有 `opencode` 命令了，但上面那张表里的 CLI 数据目录（`~/.config/opencode`、
+`~/.local/share/opencode`、`~/.cache/opencode`）还在，要连数据一起清就单独删。
+
 ## 桌面端打不开：后台服务端口被占
 
 **现象**：点桌面图标没反应，或者窗口开了但是一片空白/报错，日志里 renderer 报致命错误。

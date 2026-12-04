@@ -144,3 +144,13 @@ rpm/deb 装的就用 `sudo dnf install ./linksy-<新版本>-1.x86_64.rpm` 覆盖
 - **手机终端功能依赖宿主机 shell**，flatpak 沙箱默认只放开了下载/图片等目录，
   真要用「终端」功能时留意应用内 Finish Setup 的授权提示。
 - **只从上述仓库或官网下载**，别处下的副本可能被改过。
+- **origin 远程被禁用时，`flatpak remote-ls --updates` 看不到 Linksy 的更新**（2026-12-04 实测）：
+  bundle 装的 app，origin 是当初 `flatpak install --bundle` 建的 `linksy1-origin`，
+  这个远程一旦被禁用（`flatpak remote-ls linksy1-origin` 报
+  `Can't fetch summary from disabled remote`），flatpak 就以为没有更新，
+  `flatpak list` 里版本号长期停在旧版。查更新直接看 Release：
+  `gh api repos/LinkSy-mg/linksy-desktop/releases/latest --jq .tag_name`，
+  然后按上面「更新」那节重新下 `.flatpak` 装一遍。
+- **装完新版后台 `linksyd` 还是旧的**：flatpak 不会动正在跑的进程，
+  装完 0.19.1 后 `pgrep -af linksyd` 仍是旧 commit 的进程，
+  要重开 Linksy（或 `pkill -f linksy-app` 后重新启动）才切到新版。

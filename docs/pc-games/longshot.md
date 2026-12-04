@@ -102,6 +102,12 @@ chmod +x ~/.local/opt/longshot/LongshotLauncher-<版本>-x86_64.AppImage
 - **AMD FSR 4 在 Linux 没有官方库**，得自己放 `amd_fidelityfx_upscaler_vk.so`；
   FSR 3.1 每个版本都自带。
 - **要 Vulkan 1.3**，Mesh shader 缺失会退回兼容路径。
+- **Launcher 的桌面项写死了版本号**（2026-12-04 实测）：`longshot-launcher.desktop` 的
+  `Exec=` 指向具体版本的 AppImage（形如 `~/.local/opt/longshot/LongshotLauncher-v<版本>-x86_64.AppImage`）。
+  Launcher 自己更新后会下好新版本 AppImage，但**不会改桌面项**，
+  结果是菜单里点开的还是旧版（实测 `~/.local/opt/longshot/` 里已有 v1.2.0、v1.3.1，
+  桌面项仍指向 v1.0.0）。下完新版 Launcher 记得同步改 `Exec=` 那行再
+  `update-desktop-database ~/.local/share/applications/`。
 
 ## 本机状态（2026-11-20 核实）
 

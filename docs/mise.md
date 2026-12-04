@@ -54,6 +54,18 @@ readlink -f "$(command -v mise)"
 mise self-update
 ```
 
+非交互环境（脚本、Claude Code 这类工具调用）里 `mise self-update` 会直接取消，
+报 `mise ERROR self-update cancelled; use --yes to update non-interactively`，加 `--yes`：
+
+```bash
+mise self-update --yes
+```
+
+另外 `self-update` 默认跳过发布不足 24h 的版本（`self_update.minimum_release_age`），
+所以它选的版本可能比 GitHub 的 `releases/latest` 低一个（例如 latest 是 2026.12.3、
+实际更新到 2026.12.2）。这是 mise 自己的保护，不是失败。
+```
+
 `self-update` 会从 GitHub Releases 取最新的 stable 版本并校验签名后替换当前二进制。
 默认跳过发布时间不足 24h 的版本（`self_update.minimum_release_age`），加版本号可以指定：
 

@@ -153,6 +153,36 @@ rpm 装完不会自动开机启动，手动开：
 sudo systemctl enable --now tailscaled
 ```
 
+### 仓库签名密钥换了，`dnf` 拉不到更新
+
+**现象**（2026-12-04 实测）：`dnf check-update --refresh` 在加载 Tailscale 仓库时提示导入新密钥，
+非交互环境里没人回答，就直接失败：
+
+```
+导入 OpenPGP 密钥 0x957F5868:
+ 用户ID     : "Tailscale Inc. (Package repository signing key) <info@tailscale.com>"
+ 指纹 : 2596A99EAAB33821893C0A79458CA832957F5868
+ 来源 : https://pkgs.tailscale.com/stable/fedora/repo.gpg
+Is this ok [y/N]:
+>>> repomd.xml GPG signature verification error: Signing key not found
+```
+
+**原因**：官方换了仓库签名密钥，本机 rpm 库里还是旧的那把，新 `repomd.xml` 验不过。
+这个报错只影响 Tailscale 仓库，Fedora 官方仓库照常能升级。
+
+**解决办法**：先核对指纹和仓库地址对得上，再导入：
+
+```bash
+curl -s https://pkgs.tailscale.com/stable/fedora/repo.gpg -o /tmp/tailscale-repo.gpg
+gpg --show-keys --with-fingerprint --with-colons /tmp/tailscale-repo.gpg   # 看 fpr 行
+sudo rpm --import /tmp/tailscale-repo.gpg
+rpm -q gpg-pubkey --qf '%{SUMMARY}\n' | grep -i tailscale                  # 确认已入库
+```
+
+导入后 `sudo dnf upgrade tailscale` 就能正常走。注意 rpm 仓库的版本可能比
+GitHub 的 `releases/latest` 落后一两个补丁版本（例如仓库给 1.106.3、GitHub 已发 v1.106.4），
+以仓库为准即可。
+
 ### 版本和仓库
 
 `tailscale` 官方 rpm 仓库在 `pkgs.tailscale.com/stable/fedora/`，目录结构按架构分

@@ -112,8 +112,27 @@ oh-my-zsh 自带 `opencode` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里加 `
 
 - 同一台机器上装过 1.x 和 2.x 会出现两个 `opencode`，用 `which -a opencode` 查重复安装。
 - 升级前退出正在运行的 opencode 会话。
-- **本机状态（2026-12-02 升级）**：**安装脚本装的**（`https://opencode.ai/v2/install`），
-  版本 2.4.3，真实路径 `~/.opencode/bin/opencode`（不是软链，是独立二进制）。
+- **安装脚本方式的两个坑**（2026-12-05 实测）：
+  - 自带的 `opencode upgrade` 在当前出口网络下会先挂在检测这一步：
+    报 `ECONNRESET: The socket connection was closed unexpectedly`（有时也能过检测，
+    但下载中途被掐断显示 `Canceled`）。重试几次都不稳就直接改跑安装脚本。
+  - 安装脚本里那个 126 MB 的 npm tarball
+    （`https://registry.npmjs.org/@opencode/cli-linux-x64/-/cli-linux-x64-<版本>.tgz`）
+    单次 `curl -f` 下载容易在 80–90% 处断流挂死，脚本自己**没有断点续传**，重跑又是从头来。
+    断了就手动续传再手动落位（和脚本 `download_and_install` 做的事一致）：
+
+    ```bash
+    curl -fL --retry 10 --retry-delay 5 --retry-all-errors -C - \
+      -o /tmp/cli-linux-x64-<版本>.tgz \
+      "https://registry.npmjs.org/@opencode/cli-linux-x64/-/cli-linux-x64-<版本>.tgz"
+    tar -xzf /tmp/cli-linux-x64-<版本>.tgz -C /tmp
+    mv /tmp/package/bin/opencode ~/.opencode/bin/opencode && chmod 755 ~/.opencode/bin/opencode
+    ```
+
+    （registry.npmjs.org 直连反而比 GitHub Release 快；curl 带 `--retry-all-errors -C -`
+    断了会自己接着下。）
+- **本机状态（2026-12-05 升级）**：**安装脚本装的**（`https://opencode.ai/v2/install`），
+  版本 2.4.5，真实路径 `~/.opencode/bin/opencode`（不是软链，是独立二进制）。
   所以更新走「重新跑安装脚本」那一条，即：
 
   ```bash

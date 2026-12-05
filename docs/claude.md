@@ -187,8 +187,8 @@ Claude Code **没有 shell 补全命令**（`claude --help` 里没有 `completio
     @anthropic-ai/claude-code@latest
   ```
 
-- **本机状态（2026-12-02 升级）**：**pnpm 装的**（`~/.local/share/pnpm/global/v11`），
-  版本 2.1.334，可执行文件在 `~/.local/share/pnpm/bin/claude`。
+- **本机状态（2026-12-05 升级）**：**pnpm 装的**（`~/.local/share/pnpm/global/v11`），
+  版本 2.1.337，可执行文件在 `~/.local/share/pnpm/bin/claude`。
   当初选 pnpm 而不是原生脚本，是因为这台机器的出口网络下
   `claude.ai/install.sh` 会 302 到区域不可用页。
   pnpm 装的 claude **没有 shell 补全**，路径靠
@@ -232,3 +232,17 @@ Claude Code **没有 shell 补全命令**（`claude --help` 里没有 `completio
   ```
 
   装坏了的 npm 副本还会留下 `bin/.claude-XXXX` 这种临时文件（安装中断留下的）。
+
+- **删掉 npm 副本后必须 `mise reshim`，否则 mise 的 claude shim 变成死链**（2026-12-05 实测）：
+  npm 装进 mise 的 node 目录后，mise 会在 `~/.local/share/mise/shims/claude` 建一个 shim
+  （软链到 `mise` 本体），而这个 shim 目录在 PATH 里排在 `~/.local/share/pnpm/bin` **前面**。
+  只删 npm 包不重建 shim 的话，`claude` 命中的还是那个 shim，mise 又解析不到
+  `claude`（它不是 mise 管的工具），直接报
+  `mise ERROR claude is not a mise bin. Perhaps you need to install it first.`，
+  根本轮不到 pnpm 那份。删完跑一次：
+
+  ```bash
+  mise reshim
+  ```
+
+  然后用 `which -a claude` 确认只剩 `~/.local/share/pnpm/bin/claude` 一个。

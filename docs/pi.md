@@ -156,7 +156,7 @@ pnpm 全局在 `~/.local/share/pnpm`）要进 PATH；本机统一加在
 - **本机状态（2026-11-21 迁到 pnpm）**：改成 **pnpm 装的**。
   npm 全局那份额外的 `@earendil-works/pi-coding-agent` 已用 `npm rm -g` 删掉，
   `~/.local/share/mise/installs/node/22.23.5/bin/pi` 这个 npm shim 也没了，
-  现在 `pi` 唯一来自 pnpm 全局（`~/.local/share/pnpm/bin/pi`，版本 **1.7.0**，2026-12-02 升级）。
+  现在 `pi` 唯一来自 pnpm 全局（`~/.local/share/pnpm/bin/pi`，版本 **1.8.0**，2026-12-05 升级）。
   以后更新用：
 
   ```bash

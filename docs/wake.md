@@ -46,3 +46,6 @@ deb 装到 `/usr/bin`，`Exec=wake` 裸名就能用，不受上面那个 PATH �
 
 - `wake` 是 GUI 程序，命令行下执行 `wake --version` 会尝试打开数据库并阻塞；查版本用 `wake-cli --version`。
 - 升级前先退出正在运行的 `wake`，否则会锁住数据库。
+- **本机状态（2026-12-05 升级）**：Fedora 45 / x86_64，tar.gz 里带 `install.sh` 装的，
+  `wake` / `wake-cli` / `wake-mcp` 在 `~/.local/bin/`，桌面项 `~/.local/share/applications/wake.desktop`。
+  0.10.2 → 0.10.4（`releases/latest` 为 `v0.10.4`）；升级时 `wake` GUI 没在运行，`install.sh` 直接覆盖。

@@ -188,3 +188,19 @@ GitHub 的 `releases/latest` 落后一两个补丁版本（例如仓库给 1.106
 `tailscale` 官方 rpm 仓库在 `pkgs.tailscale.com/stable/fedora/`，目录结构按架构分
 （`x86_64` / `aarch64`）。仓库带 GPG 签名校验，第一次 `dnf install` 会自动导入
 Tailscale 的仓库签名密钥。
+
+- **`dnf upgrade tailscale` 拉包失败时，直接下 rpm 覆盖**（2026-12-05 实测）：
+  `dnf upgrade tailscale` 在 librepo 一步报 `Cannot download tailscale_<版本>_x86_64.rpm:
+  All mirrors were tried`（pkgs.tailscale.com 走当前出口网络不稳）。仓库元数据能刷出来，
+  说明版本号就是 `dnf check-update` 显示的那个；直接用同一台仓库主机上的直链下包再本地装：
+
+  ```bash
+  curl -fL --retry 10 --retry-delay 5 --retry-all-errors -C - \
+    -o /tmp/tailscale_<版本>_x86_64.rpm \
+    https://pkgs.tailscale.com/stable/fedora/x86_64/tailscale_<版本>_x86_64.rpm
+  sudo dnf upgrade ./tmp/tailscale_<版本>_x86_64.rpm
+  ```
+
+  版本和仓库里一致、包也来自官方主机，不算换安装方式；`tailscale.repo` 保留，
+  下次网络正常时 `dnf upgrade tailscale` 照常用。rpm 的事务脚本会重启 `tailscaled`，
+  未登录状态重启无感；登录中的 tailnet 连接会断几秒自动恢复。

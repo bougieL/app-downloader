@@ -58,10 +58,10 @@ update-desktop-database ~/.local/share/applications/
 仓库同时发 `vX.Y.Z-pre` 预发布，稳定版用 `releases/latest` 取（`releases` 列表里 pre 排在前面，
 别直接拿列表第一个）。远程服务端 `zed-remote-server` 是独立资产、单独更新，和编辑器版本不必一致。
 
-- **本机状态（2026-11-19 核实）**：Fedora 45 (Workstation) / amd64，装在 `~/.local/zed.app`，
+- **本机状态（2026-12-05 升级）**：Fedora 45 (Workstation) / amd64，装在 `~/.local/zed.app`，
   `~/.local/bin/zed` 是指向 `~/.local/zed.app/bin/zed` 的软链（`~/.local/bin` 已在 PATH 里）。
-  本次从 `v1.29.2` 的 `zed-linux-x86_64.tar.gz` 全新安装（1.29.2）；
-  2026-11-19 核对时 `releases/latest` 仍是 `v1.29.2`，已是最新稳定版。
+  2026-12-05 从 `v1.31.0` 的 `zed-linux-x86_64.tar.gz` 升级（1.29.3 → 1.31.0），
+  `zed-remote-server-linux-x86_64.gz` 同步更新到 `~/.local/bin/zed-remote-server`。
   图标装在 `~/.local/share/icons/hicolor/`，桌面入口 `~/.local/share/applications/dev.zed.Zed.desktop`
   是把 `TryExec`/`Exec`/`Icon` 改成绝对路径的那份。
 - 上一台机器（Debian 13 / amd64）上装的是 `v1.28.1`，同样是 tar.gz 方式、同样在 `~/.local/zed.app`。

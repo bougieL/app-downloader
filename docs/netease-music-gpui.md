@@ -137,7 +137,14 @@ netease-music-gpui/
   会在终端挂住并弹出窗口）；判断装的是哪个 nightly 只能用上面的哈希比对。
 - Linux 图标实测不来自 `assets/icons/logo/logo.svg`，icns 里的分块是 `ic07`=128、`ic08`=256、`ic09`=512、
   `ic10`=1024，另有 `ic11`–`ic14` 更大尺寸，按需取用。
-- **本机状态（2026-11-10 核实）**：装的是 `nightly-0.1.0-20261103`（上游当时最新的 nightly），
+- **本机状态（2026-12-05 迁到 RPM）**：已从手装 tar.gz 切到 **rpm**：
+  `sudo dnf install ./netease-music-gpui-0.1.1-1.x86_64.rpm`（nightly `nightly-0.1.1-20261122`），
+  `rpm -q netease-music-gpui` → `netease-music-gpui-0.1.1-1.x86_64`，程序在 `/usr/lib64/netease-music-gpui/`，
+  入口 `/usr/bin/netease-music-gpui`，桌面项/图标由包自带。
+  手装副本已按上文清掉：`~/apps/netease-music-gpui/`、`~/.local/bin/netease-music-gpui`、
+  以及指向手装路径的 `~/.local/share/applications/netease-music-gpui.desktop`（包会提供自己的）。
+  登录 Cookie 在 `~/.local/share/netease-music-gpui/`，迁移不影响。
+- **本机状态（2026-11-10，已过时）**：当时装的是手装 tar.gz `nightly-0.1.0-20261103`，
   二进制 sha256 `642e2c73ee1b80215762c1400e726af54e47395d305cbb910cfab5c974350093`。
   下载最新 nightly 解包后二进制哈希一致、`assets/` 目录 `diff -rq` 也无差异，即已是最新，**无需更新**。
   比对 assets 目录用：

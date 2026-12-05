@@ -187,9 +187,48 @@ Claude Code **没有 shell 补全命令**（`claude --help` 里没有 `completio
     @anthropic-ai/claude-code@latest
   ```
 
-- **本机状态（2026-11-21 装）**：**pnpm 装的**（`~/.local/share/pnpm/global/v11`），
-  版本 2.1.330，可执行文件在 `~/.local/share/pnpm/bin/claude`。
+- **本机状态（2026-12-02 升级）**：**pnpm 装的**（`~/.local/share/pnpm/global/v11`），
+  版本 2.1.334，可执行文件在 `~/.local/share/pnpm/bin/claude`。
   当初选 pnpm 而不是原生脚本，是因为这台机器的出口网络下
   `claude.ai/install.sh` 会 302 到区域不可用页。
   pnpm 装的 claude **没有 shell 补全**，路径靠
   `~/.oh-my-zsh/custom/conf/project-cli.zsh` 的 PATH 生效。
+
+- **pnpm 装 claude 时，平台包下载失败会被静默忽略**（2026-12-02 实测）：
+  原生二进制在 optional dependency `@anthropic-ai/claude-code-linux-x64` 里。
+  那个包下载失败时，因为是 optional 依赖，pnpm **不报错**，只是跳过，
+  结果 `claude` 报 `Error: claude native binary not installed.`。
+  排查：平台包在 store 里应该有完整内容（几百 MB 的 `claude` 二进制）：
+
+  ```bash
+  ls ~/.local/share/pnpm/store/v11/links/@anthropic-ai/claude-code-linux-x64/<版本>/*/node_modules/@anthropic-ai/claude-code-linux-x64/
+  ```
+
+  目录空着或缺文件就是下载没成功。修复是删掉半成品再重装（`--force` 会重新下载）：
+
+  ```bash
+  rm -rf ~/.local/share/pnpm/store/v11/links/@anthropic-ai/claude-code-linux-x64/<版本>
+  pnpm add -g --force --config.minimumReleaseAge=0 --allow-build=@anthropic-ai/claude-code \
+    @anthropic-ai/claude-code@latest
+  ```
+
+  想看 pnpm 为什么跳过某个 optional 依赖，用 `--reporter=ndjson`，
+  日志里 `pnpm:skipped-optional-dependency` 会写明 `reason`。
+
+- **npm 全局里的 claude 副本会排在 PATH 前面，遮蔽 pnpm 那份**（2026-12-02 实测）：
+  mise 管的 node 目录下装过 npm 版 claude 的话，
+  `~/.local/share/mise/installs/node/<版本>/bin/claude` 在 PATH 里排在
+  `~/.local/share/pnpm/bin/claude` **前面**（mise 的 node bin 目录插在最前）。
+  更新前先确认哪份生效：
+
+  ```bash
+  which -a claude
+  ```
+
+  多出来的 npm 副本要清掉，每个 node 版本目录一份都得清：
+
+  ```bash
+  mise exec node@<版本> -- npm rm -g @anthropic-ai/claude-code
+  ```
+
+  装坏了的 npm 副本还会留下 `bin/.claude-XXXX` 这种临时文件（安装中断留下的）。

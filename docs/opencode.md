@@ -112,8 +112,8 @@ oh-my-zsh 自带 `opencode` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里加 `
 
 - 同一台机器上装过 1.x 和 2.x 会出现两个 `opencode`，用 `which -a opencode` 查重复安装。
 - 升级前退出正在运行的 opencode 会话。
-- **本机状态（2026-11-21 装）**：**安装脚本装的**（`https://opencode.ai/v2/install`），
-  版本 2.3.2，真实路径 `~/.opencode/bin/opencode`（不是软链，是独立二进制）。
+- **本机状态（2026-12-02 升级）**：**安装脚本装的**（`https://opencode.ai/v2/install`），
+  版本 2.4.3，真实路径 `~/.opencode/bin/opencode`（不是软链，是独立二进制）。
   所以更新走「重新跑安装脚本」那一条，即：
 
   ```bash

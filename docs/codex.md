@@ -151,8 +151,8 @@ oh-my-zsh 也内置了 `codex` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里�
   和 `codex --version` 对上就说明本来就已是最新，不用重试。本机当时是 0.167.0，
   上游最新也是 `rust-v0.167.0`，属于这种情况。
 
-- **本机状态（2026-11-21 装）**：**pnpm 装的**（`~/.local/share/pnpm/global/v11`），
-  版本 0.171.0，可执行文件在 `~/.local/share/pnpm/bin/codex`。
+- **本机状态（2026-12-02 升级）**：**pnpm 装的**（`~/.local/share/pnpm/global/v11`），
+  版本 0.173.0，可执行文件在 `~/.local/share/pnpm/bin/codex`。
   当初选 pnpm 而不是 standalone 脚本，是因为这台机器的网络下
   `chatgpt.com/codex/install.sh` 拉不下来。
   补全走 oh-my-zsh 内置的 `codex` 插件（自动生成，不用手动跑）。

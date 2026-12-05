@@ -213,7 +213,7 @@ pnpm 装的话全局 bin 目录（`~/.local/share/pnpm`）也要进。本机统�
 - **本机状态（2026-11-12 核实）**：pnpm 装的（`~/.local/share/pnpm/global/v11`），
   从 2.180.0 → 2.181.0 → 2.182.0 → 2.183.0。中间 2.181.0 那次是 `pnpm add -g --ignore-scripts`（不带闸门参数）
   装的，2.182.0 是加 `--config.minimumReleaseAge=0` 装的。
-- **本机状态（2026-11-21 重装）**：仍是 **pnpm 装的**，版本 **2.185.0**，
+- **本机状态（2026-12-02 升级）**：仍是 **pnpm 装的**，版本 **2.188.1**，
   可执行文件在 `~/.local/share/pnpm/bin/codebuddy`。
   安装命令：`pnpm add -g --ignore-scripts --config.minimumReleaseAge=0
   @tencent-ai/codebuddy-code@latest`。

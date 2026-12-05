@@ -4,4 +4,4 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [Steam](steam.md) | Flatpak / 原生 RPM 两种安装方式、游戏库（含 NTFS 共享库）、音频链路与爆音排查 |
+| [Steam](steam.md) | Flatpak / 原生 RPM 两种安装方式、游戏库（含 NTFS 共享库）、音频链路与爆音排查、启动无窗口卡死排查（mountmgr 死循环） |

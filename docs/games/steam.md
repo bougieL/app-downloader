@@ -5,7 +5,7 @@
 - 相关上游：[Wine](https://www.winehq.org)、[Proton](https://github.com/ValveSoftware/Proton)
 
 本篇记录两种安装方式（Flatpak / 原生 RPM）、原生 RPM 的音频链路，以及 2026-11 排查的
-「游戏内滋滋声（爆音）」问题。
+「游戏内滋滋声（爆音）」问题、2026-12 排查的「游戏启动无窗口卡死（mountmgr 死循环）」问题。
 
 ## 安装方式
 
@@ -108,6 +108,9 @@ Linux 下对应 `/mnt/kioxia/SteamLibrary`。同一个目录被两个系统共�
 - 挂载参数是 `uid=1000,gid=1000,dmask=0022,fmask=0022`，新建文件默认 644，
   依赖「目录里所有文件都默认可执行」的脚本类启动器要注意权限。
 - NTFS 大小写不敏感，个别游戏遇到文件冲突时要留意。
+- **游戏本体放 NTFS 没问题，但 Proton 前缀（compatdata）放 NTFS 有大坑**：ntfs3 对带
+  冒号的名字按 ADS 解析，会造出删不掉的幽灵条目喂给新版 mountmgr 的死循环，
+  症状是游戏启动无窗口卡死，见「已知问题」一节。
 
 ### 新装游戏默认装到哪个库
 
@@ -209,6 +212,33 @@ idx = np.where(dd > np.percentile(dd, 99.99) * 4)[0]
 print('咔哒声:', len(idx), '个, 时刻:', [round(i/48000, 3) for i in idx[:10]])
 EOF
 ```
+
+## 排查游戏启动问题用到的命令
+
+游戏「点了开始但窗口不出来」时,先分清是**崩溃退出**还是**卡死**:
+
+```bash
+# 进程加了又立刻移除 = 崩溃;进程一直在 = 可能卡死
+tail ~/.local/share/Steam/logs/gameprocess_log.txt
+tail ~/.local/share/Steam/logs/compat_log.txt | grep <appid>
+
+# 游戏主进程还在但 CPU≈0、wchan 停在管道读取上 = 卡死等别的进程
+pgrep -af <游戏 exe 关键字>
+cat /proc/<pid>/wchan        # anon_pipe_read = 在等管道数据
+
+# 找出占 CPU 的 wine 服务线程(卡死的根子通常在这里)
+ps -L -p <winedevice pid> -o tid,pcpu,comm --sort=-pcpu | head
+# 看它在内核里干什么;在用户态死循环的线程 wchan 是空的、状态 R
+sudo cat /proc/<winedevice pid>/task/<tid>/stack
+
+# 用户态栈要靠 gdb:能看到卡在哪个 .so 的哪个函数
+sudo gdb -p <winedevice pid> -batch -ex "thread <tid>" -ex "bt 6"
+# 卡在 syscall 参数上时,参数还能从寄存器里捞出来(如 fstatat 的路径在 $rsi)
+sudo gdb -p <winedevice pid> -batch -ex "thread <tid>" -ex "x/s \$rsi"
+```
+
+UE5 游戏有没有真正启动,看它写没写引擎日志:
+`<游戏目录>/<游戏名>/Saved/Logs/<游戏名>.log`,没有 = 死在引擎初始化之前。
 
 ## 已知问题
 
@@ -325,6 +355,56 @@ wpctl set-default 34    # 34 = IEC958 sink 的 id，用 wpctl status 查
 
 游戏请求 12 声道而设备只有 2 声道是触发条件之一。UE5 游戏在「设置 → 音频」里把输出声道
 数改为立体声，可省掉下混这一步。也可以装 GE-Proton 10-27+ 用 `WINEALSA_CHANNELS=2`。
+
+### Proton 游戏启动无窗口卡死(mountmgr 死循环),Proton 更新后爆发
+
+**现象**(2026-12-05):FINAL FANTASY RESONANCE 等多个 Proton 游戏点开始后永远不出窗口,
+Steam 显示运行中,手动停止才能退。不崩溃、不弹错,UE 引擎日志也不写。这些游戏在
+Proton Experimental 升级到 `experimental-11.0-20261203b`(2026-12-03 自动更新)之前都正常。
+
+**根因**,三层叠加缺一不可:
+
+1. **新 Proton 的 mountmgr 有 bug**:wine 的挂载管理服务(`winedevice.exe` 里的
+   `mountmgr.so`)在 `add_drive()` 里扫描 prefix 的 `dosdevices/`,对 stat 返回
+   ENOENT 的条目**死循环重试**,而这个线程正好是 unix 调用分发线程——它卡死,
+   所有进程等服务响应的全部饿死。
+2. **prefix 里有垃圾**:U 盘/移动硬盘热插拔时 mountmgr 会在 `dosdevices/` 留下
+   空目标的符号链接(`d::` `e::` `f::`…,`readlink` 返回空串)。旧版 Proton 容忍它们,
+   所以升级前没事。
+3. **prefix 在 NTFS 上**:`::` 这种名字被 ntfs3 的 ADS(备用数据流)语法解析,
+   这类条目 lookup 恒 ENOENT——正好喂给上面的死循环。同样的残留放 ext4 上无害
+   (空目标链接 stat 解析到目录本身,能成功)。
+
+**定位**:按上面「排查游戏启动问题」的命令链走,最终在 gdb 里看到
+`add_drive () from mountmgr.so` + `fstatat64`,寄存器 `$rsi` 指向
+`dosdevices/x::`。中途排查过 ntsync(新版 Proton 默认启用内核同步驱动,
+`PROTON_NO_NTSYNC=1` 可关),关掉后空转依旧,排除。
+
+**解决**:把 prefix 搬到 Linux 文件系统,NTFS 原位留符号链接,Steam 无感知:
+
+```bash
+appid=3259780    # 换成实际 appid
+DEST=~/.local/share/Steam/compatdata-kioxia
+mkdir -p "$DEST/$appid"
+# 幽灵条目报 stat 错误是预期内的(它们本来就是要丢的垃圾),忽略
+cp -a "/mnt/kioxia/SteamLibrary/steamapps/compatdata/$appid/." "$DEST/$appid/"
+cd /mnt/kioxia/SteamLibrary/steamapps/compatdata
+mv "$appid" "$appid.ntfs-broken" && ln -s "$DEST/$appid" "$appid"
+```
+
+- 同一个库里的其他游戏 prefix 要一起检查:`ls .../compatdata/*/pfx/dosdevices |
+  grep ::` 有输出的都是同样中招,一并搬。
+- 搬之前确认没有游戏在用这个 prefix;**不要动 `pfx/drive_c/users/steamuser`**,
+  存档和配置在里面。
+- 验证:启动后 `ps -L -p <winedevice pid>` 里不再有 ~100% CPU 的线程,
+  游戏能写出 `Saved/Logs/`;`GameThread` 线程吃 CPU 说明引擎真的在跑。
+- 遗留:NTFS 上的 `<appid>.ntfs-broken` 是完整备份,确认游戏正常后删掉腾空间。
+- 附带收益:wine 前缀是小文件密集 I/O,ext4 上比 ntfs3 快。
+- 可以去 [ValveSoftware/Proton](https://github.com/ValveSoftware/Proton/issues) 报:
+  mountmgr `add_drive()` 扫描循环不处理 ENOENT。
+- 幽灵条目在 ntfs3 下**删不掉**:`rm`、`find -delete` 都报 ENOENT,`test -L` 也返回
+  false(内核对 ADS 解析失败的路径返回 ENOENT),识别只能靠 `find -type l`。
+  所以「清理垃圾链接」这条路在 NTFS 上走不通,只能搬走。
 
 ## 注意
 

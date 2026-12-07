@@ -258,6 +258,11 @@ gdbus monitor --session --dest org.freedesktop.portal.Desktop \
 - 官方源上最新的 rpm 就是 `158.0.8127.88-1`，即已装版本，**没有可更新的**。
 - 2026-11-21 因「不跟随系统深浅色」重装过一次（`sudo dnf reinstall google-chrome-stable`），
   版本没变（官方源上仍是这个版本），**问题依旧**——见上面「跟随系统深色/浅色主题（Linux）」一节。
+- 2026-12-05 全量升级时发现本机 rpm 实际是 **158.0.8127.36-1**（上面 2026-11-28 那条
+  「已升到 158.0.8127.88」与本机不符，应是另一台机器的记录）。
+  `sudo dnf upgrade -y google-chrome-stable` 从 158.0.8127.36-1 升到 **158.0.8127.107-1**，
+  官方源直连可下（148 MiB）。升级时 Chrome 正在运行，rpm 覆盖装成功，
+  旧进程继续跑旧版本，重启 Chrome 后切到 .107。
 - **没装 flatpak 版**：flatpak 版本体要从 `dl.google.com` 拉官方 deb，
   `dl.google.com` 不通时这条路走不通（见上面「注意」第一条）。
 

@@ -338,3 +338,17 @@ gsettings set org.gnome.shell enabled-extensions "[$new]"
   `enabled-extensions` 现在就是上面那 10 个用户级 uuid，
   没有 `background-logo@fedorahosted.org` 这类已删包的残留，
   也没有 `gtk4-ding@smedius.gitlab.com`、`Rounded_Corners@lennart-k` 这种历史残留。
+
+**本机状态（2026-12-05 全量核对）**：10 个启用扩展里只有 dash-to-dock 有新版
+（110 → 111，metadata 声明支持 GNOME 51），用方式 B 覆盖后 `glib-compile-schemas` 重编了 schemas，
+运行中的 shell 还跑着旧版，重新登录生效；其余 9 个 EGO 上无更新。
+
+批量比对版本的办法：`extension-info` 接口里的 `version` 字段是 EGO 数据库的 pk **不是版本号**，
+别拿它跟 metadata.json 比。可靠做法是把每个 uuid 的 zip 下下来解压读 `metadata.json`：
+
+```bash
+curl -fsSL "https://extensions.gnome.org/download-extension/<uuid>.shell-extension.zip?shell_version=51" \
+  -o /tmp/ext.zip && unzip -p /tmp/ext.zip metadata.json | grep version
+```
+
+和 `~/.local/share/gnome-shell/extensions/<uuid>/metadata.json` 的 `version` 对一下，一致就跳过。

@@ -176,8 +176,19 @@ mise completion zsh > ~/.local/share/zsh/site-functions/_mise
     mise use -g gh
   ```
 
-- **本机状态（2026-11-21 装）**：**官方安装脚本装的**（`curl https://mise.run | sh`），
-  真实路径 `~/.local/bin/mise`，版本 2026.11.10。
+- **本机状态（2026-12-05 升级）**：**官方安装脚本装的**（`curl https://mise.run | sh`），
+  真实路径 `~/.local/bin/mise`，版本 2026.12.2（`self-update` 选的会比 GitHub latest 低一点，
+  是发布 24h 保护，不是失败）。
   更新用 `mise self-update`。
   mise 管的工具：`pnpm`、`node@22`、`gh`、`fzf`、`zoxide`、`eza`、`fd`、`ripgrep`。
   配置在 `~/.config/mise/config.toml`。
+- **`mise upgrade gh` 报 GitHub artifact attestations 验证失败**（2026-12-05 实测）：
+  aqua 后端装 `gh` 时要连 `tuf-repo-cdn.sigstore.dev` 拉 trust root 验证 artifact attestation，
+  部分出口网络下这个域 TLS 握手直接断（`tls handshake eof`），重试也没用，升级卡死在这一步。
+  排查清楚失败原因只是网络（不是包被替换）后，可临时关掉验证再升，升完改回来：
+
+  ```bash
+  mise settings set aqua.github_attestations false
+  mise upgrade gh
+  mise settings set aqua.github_attestations true
+  ```

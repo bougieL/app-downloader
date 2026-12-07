@@ -172,3 +172,7 @@ hc update --from <二进制>    # 换成指定的构建
   Flathub 上也搜不到。
 - App 第一次启动可能要求 Core 版本不低于 `core_min`（0.1.16 要求 ≥ 0.1.11），
   Core 太旧会提示升级。
+- **本机状态（2026-12-05 升级）**：App 重跑 `https://releases.herdr.dev/app/install.sh` 升到 **0.1.20**
+  （0.1.18 → 0.1.20，装在 `~/.local/share/herdr-app/`）；Core 用 `hc update` 升到 **0.1.23**
+  （0.1.22 → 0.1.23），`hc update` 输出里 `"restarted": true`，正在跑的终端没受影响。
+  TUI `herdr` 是 0.9.5（已最新，见 `docs/herdr.md`）。

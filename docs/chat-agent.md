@@ -140,8 +140,8 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
   **走本地 Clash mixed 端口就正常**：同一文件 **1.4 MB/s，63 秒下完 94 MB**。
   下载时带上 `-x http://127.0.0.1:<代理端口>`，并用 `-C -` 断点续传，重试不用从头下。
   代理端口见 `docs/mirrors.md`（「GitHub 下载」一节）。
-- **本机状态（2026-11-25 核实）**：Fedora 45 / amd64，**走 rpm 路线**（不是 deb、不是 AppImage）：
-  - `rpm -q chat-agent` → `chat-agent-1.48.0-1.x86_64`（2026-11-25 发布，当前最新）
+- **本机状态（2026-12-05 升级）**：Fedora 45 / amd64，**走 rpm 路线**（不是 deb、不是 AppImage）：
+  - `rpm -q chat-agent` → `chat-agent-1.53.1-1.x86_64`（2026-12-05 升级；1.48.0 → 1.52.1 → 1.53.1）
   - 程序装在 `/opt/ChatAgent/`，主程序 `/opt/ChatAgent/chat-agent`
   - 桌面项：`/usr/share/applications/chat-agent.desktop`（`Exec=/opt/ChatAgent/chat-agent %U`）
   - 图标：`/usr/share/icons/hicolor/*/apps/chat-agent.png`
@@ -150,6 +150,9 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
   - 早先的 AppImage 装法已卸掉：`~/apps/chat-agent/`、`~/.local/share/applications/chat-agent.desktop`、
     `~/.local/share/icons/` 下的本地图标都已删除
   - rpm 版**不需要 FUSE**（不像 AppImage），启动也没有 FUSE 那个 ~100% CPU 的开销
+  - 2026-12-05 这次升级时 ChatAgent 正在运行，rpm 直接覆盖装成功（Linux 允许替换运行中程序的
+    磁盘文件，旧进程继续跑旧版本的内存映像），**重启 ChatAgent 后才会跑上 1.53.1**；
+    这台机器上「升级前先退出正在运行的 ChatAgent」不是必要条件
   - 但 `fuse-libs` 仍留着：同机的 obsidian / tessera 也是 AppImage，要用 `libfuse.so.2`
 
 ### AppImage 起不来：缺 libfuse.so.2

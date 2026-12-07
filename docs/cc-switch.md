@@ -59,9 +59,11 @@ sudo dnf install ./CC-Switch-v<版本>-Linux-x86_64.rpm
   `dpkg -l cc-switch` 显示 4.0.30（从 4.0.28 升级），装在 `/usr/bin/cc-switch`，
   桌面项 `/usr/share/applications/CC Switch.desktop`。
   升级前需要 `pkill -x cc-switch` 关掉运行中的实例，否则 deb 覆盖不了被占用的文件。
-- **本机状态（2026-11-28 核实，Fedora 那台）**：Fedora 45 (Workstation) / x86_64，
-  `sudo dnf install ./CC-Switch-v4.0.44-Linux-x86_64.rpm` 从 4.0.37 升到 4.0.44，
-  `rpm -q cc-switch` 显示 `cc-switch-4.0.44-1.x86_64`，装在 `/usr/bin/cc-switch`。
+- **本机状态（2026-12-05 升级，Fedora 那台）**：Fedora 45 (Workstation) / x86_64，
+  `sudo dnf install ./CC-Switch-v4.0.48-Linux-x86_64.rpm` 从 4.0.44 升到 4.0.48，
+  `rpm -q cc-switch` 显示 `cc-switch-4.0.48-1.x86_64`，装在 `/usr/bin/cc-switch`。
+  升级时 cc-switch 正在运行，rpm 直接覆盖装成功（Linux 允许替换运行中程序的磁盘文件），
+  **重启 cc-switch 后才会跑上 4.0.48**；Debian 那条「先 pkill 再升级」的注意事项在这台机器上不适用。
   dnf5 事务末尾出现 `Warning: Pending offline transaction has been invalidated.`
   —— 是本地事务把之前排队等待重启执行的离线事务作废了，与本次安装无关，想重启排队的跑 `dnf5daemon-server`。
 - **本机状态（2026-11-18 核实，另一台机器）**：Fedora 45 (Workstation) / x86_64，

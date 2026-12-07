@@ -288,3 +288,7 @@ code --version
   用 `sudo apt install ./...deb` 从 1.145.2 升到 1.146.0。
   官网更新接口 `https://update.code.visualstudio.com/api/update/linux-deb-x64/stable/latest`
   返回的 JSON 里带下载地址和 sha256，下载后用它校验。
+- **本机状态（2026-12-05 升级，Fedora 那台）**：Fedora 45 / x86_64，**Microsoft rpm 仓库装的**
+  （`dnf repoquery -i code` 的 repo 是 `vscode-yum`）。`sudo dnf upgrade -y code` 从 1.147.0 升到 1.149.0
+  （rpm 约 400 MB，升级占位 1 GiB）。VS Code 升级不中断正在跑的会话——
+  磁盘文件被替换后旧进程继续跑旧版本，重启 VS Code 才切到新版。

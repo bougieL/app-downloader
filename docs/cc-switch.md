@@ -66,6 +66,10 @@ sudo dnf install ./CC-Switch-v<版本>-Linux-x86_64.rpm
   **重启 cc-switch 后才会跑上 4.0.48**；Debian 那条「先 pkill 再升级」的注意事项在这台机器上不适用。
   dnf5 事务末尾出现 `Warning: Pending offline transaction has been invalidated.`
   —— 是本地事务把之前排队等待重启执行的离线事务作废了，与本次安装无关，想重启排队的跑 `dnf5daemon-server`。
+- **本机状态（2026-12-08 升级，Fedora 45 / x86_64）**：rpm 从 4.0.47 升到 **4.0.50**
+  （`sudo dnf install ./CC-Switch-v4.0.50-Linux-x86_64.rpm`），
+  升级时实例正在运行，rpm 直接覆盖装成功，**重启 cc-switch 后才会跑上 4.0.50**。
+  dnf 事务末尾依旧是那两条 Warning（本地包跳过 OpenPGP 检查、offline transaction 作废），属正常。
 - **本机状态（2026-11-18 核实，另一台机器）**：Fedora 45 (Workstation) / x86_64，
   `sudo dnf install ./CC-Switch-v4.0.35-Linux-x86_64.rpm` 装的 rpm，
   `rpm -q cc-switch` 显示 `cc-switch-4.0.35-1.x86_64`，装在 `/usr/bin/cc-switch`，

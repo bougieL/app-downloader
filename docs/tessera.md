@@ -62,6 +62,8 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
   桌面项 `/usr/share/applications/tessera.desktop`、图标 `/usr/share/icons/hicolor/512x512/apps/tessera.png` 都由包提供。
   原 AppImage 装法已清掉：`~/apps/tessera/`、`~/.local/bin/tessera` 软链、
   `~/.local/share/applications/tessera.desktop`（旧的那份指向手装路径）都已删除。
+- **本机状态（2026-12-09 升级）**：Fedora 45 / x86_64，rpm 1.31.4 → **1.31.5**
+  （`sudo dnf install ./tessera-1.31.5.x86_64.rpm`），升级时实例未运行。
 - **本机状态（2026-11-10 核实）**：Debian 13 (trixie) / amd64，
   `dpkg -l tessera` 显示 1.27.2（从 1.27.0 升级），deb 装在 `/opt/Tessera`，
   桌面项 `/usr/share/applications/tessera.desktop`。

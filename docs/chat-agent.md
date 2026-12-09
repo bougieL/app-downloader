@@ -153,7 +153,7 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
   - 2026-12-05 这次升级时 ChatAgent 正在运行，rpm 直接覆盖装成功（Linux 允许替换运行中程序的
     磁盘文件，旧进程继续跑旧版本的内存映像），**重启 ChatAgent 后才会跑上 1.53.1**；
     这台机器上「升级前先退出正在运行的 ChatAgent」不是必要条件
-  - 但 `fuse-libs` 仍留着：同机的 obsidian / tessera 也是 AppImage，要用 `libfuse.so.2`
+  - 但 `fuse-libs` 仍留着：同机的 tessera 也是 AppImage，要用 `libfuse.so.2`
 - **本机状态（2026-12-17 升级）**：Fedora 45 / amd64，rpm 从 1.59.3 升到 **1.60.0**
   （`sudo dnf install ./tmp/chat-agent/chat-agent-1.60.0.x86_64.rpm`），ChatAgent 全程在运行，
   装成功、没杀进程；新版本要用户自己重启应用才生效。
@@ -161,6 +161,9 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
   （`sudo dnf install ./tmp/chat-agent/chat-agent-1.54.0.x86_64.rpm`）。
   升级时 ChatAgent 正在运行（那次升级会话本身就是它拉起的），rpm 直接覆盖装成功，
   **重启 ChatAgent 后才跑上 1.54.0**——再次印证上面「rpm 升级不用先退出」的结论。
+- **本机状态（2026-12-09 升级）**：Fedora 45 / amd64，rpm 1.53.2 → **1.54.0**
+  （`sudo dnf install ./chat-agent-1.54.0.x86_64.rpm`）。升级时 ChatAgent 正在运行，
+  rpm 直接覆盖成功，**重启 ChatAgent 后才跑上 1.54.0**。
 
 ### AppImage 起不来：缺 libfuse.so.2
 

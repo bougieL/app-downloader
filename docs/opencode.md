@@ -185,6 +185,9 @@ Debian/Ubuntu 系用 `.deb`（`sudo dpkg -i <包>`），想免安装就用 `.App
 2026-12-08 前桌面端被卸载过（rpm -q 报未安装），本次从 GitHub Release v2.4.6
 下载 `opencode-desktop-linux-x86_64.rpm`，SHA256SUMS 校验通过后
 `sudo dnf install -y` 装上。
+**本机状态（2026-12-09 升级）**：rpm `opencode` 2.3.2 → **2.5.0**
+（`curl -fsSL -o opencode-desktop-2.5.0.rpm https://opencode.ai/files/bin/2.5.0/opencode-desktop-linux-x86_64.rpm`
+后 `sudo dnf install`）。CLI 那套同时由 `opencode upgrade` 升到 2.5.0，两套独立。
 桌面端自带自动更新（1.x 时代是 Electron 独立进程，会从 1.19.6 直升 2.3.2，
 用 `pkexec` 调 `dnf install` 完成），更新完要**完全退出再重开**，
 否则还在跑旧版本的代码。

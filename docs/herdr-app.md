@@ -176,6 +176,9 @@ hc update --from <二进制>    # 换成指定的构建
   （0.1.18 → 0.1.20，装在 `~/.local/share/herdr-app/`）；Core 用 `hc update` 升到 **0.1.23**
   （0.1.22 → 0.1.23），`hc update` 输出里 `"restarted": true`，正在跑的终端没受影响。
   TUI `herdr` 是 0.9.5（已最新，见 `docs/herdr.md`）。
+- **本机状态（2026-12-09 升级）**：App 重跑官方 `install.sh` 从 0.1.20 → **0.1.21**
+  （`curl -fsSL https://releases.herdr.dev/app/install.sh | sh`）；Core `hc` 0.1.23、
+  TUI `herdr` 0.9.5 均已是最新，未动。
 - **本机状态（2026-12-11 核实）**：App 自己更新到了 **0.1.21**（`herdr-app --version` 显示 0.1.21，
   期间 `~/.local/share/herdr-app.new/` 临时目录出现又消失）；Core 仍是 0.1.23
   （`releases.herdr.dev/core/latest.json` 也是 0.1.23）。

@@ -70,7 +70,7 @@ sudo dnf install ./tmp/piliplus/PiliPlus_linux_<版本>+<commit>_amd64.rpm
 **先退出正在运行的 PiliPlus 再升级**：程序文件在 `/opt/PiliPlus/`，运行中占用会让替换失败。
 
 rpm 方式装的包在 dnf 里记为 `@commandline`（本地安装），**`dnf upgrade` 不会自动更新它**，
-每次更新都要手动下载新 rpm 再装，和 [Obsidian](obsidian.md) 的情况一样。
+每次更新都要手动下载新 rpm 再装，和其他手动下载本地包安装的应用一样。
 
 ## 注意
 

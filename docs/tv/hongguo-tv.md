@@ -6,10 +6,10 @@
 | 包名 | 仓库 | 版本 | 说明 |
 | --- | --- | --- | --- |
 | `rocks.aston.hongguotv` | [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) | 0.2.188 | 1654★，最活跃，多端（TV/webOS/Mac/Win/Linux） |
-| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.3+71 | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
+| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.4+72 | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
 | `dev.miniact.nativeapp` | [xy6176/miniact-tv](https://github.com/xy6176/miniact-tv) | 1.2.0（versionCode 70） | 无广告，遥控追剧/选集/续播；正式版已改成 v1.1 / v1.2 这种版本号 |
 
-三个包名互不相同，可共存。版本号截至 2026-12-07 更新。
+三个包名互不相同，可共存。版本号截至 2026-12-10 更新。
 
 ## 准备 adb
 
@@ -190,16 +190,14 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
 - 内容源走红果官方接口，账号/播放数据与手机版红果不互通，遇版权下架属正常。
 - 第三方客户端，GitHub 不校验 APK，安装风险自担。
 
-## 本机状态（2026-12-07 更新）
+## 本机状态（2026-12-10 更新）
 
 - 电视：小米 MiTV-MFTR0，Android 14，无线调试开着（端口 5555）。
-- 更新前装的是 0.2.187 / 0.37.1+68 / 1.2.0，
-  更新后：**0.2.188 / 0.37.3+71 / 1.2.0（MiniAct 无新版本）**。
-  两个更新的包都是 `adb install -r` 成功、数据保留；aston314 版装完已启动验证
-  （进程活着、`topResumedActivity` 是它的 MainActivity）。
-- 电视的 IP 又变了（12-03 是 `.105`，12-07 是 `.114`），每次现查。
-- **电视重装系统/重置过或首次连会再弹授权**：12-07 这次 `adb connect` 报
-  `failed to authenticate`、`adb devices` 显示 `unauthorized`，在电视上点允许后才变 `device`。
-- 下载的 APK 放在 `tmp/hongguo-tv/`（按 AGENTS.md，临时文件放项目里的 `tmp/`），
-  SHA256 全部用 release 里的 `SHA256SUMS` / `SHA256SUMS.txt` 校验过。
+- 2026-12-10 升级：只有 jycao2 版有新版本，**0.37.3+71 → 0.37.4+72**（release `kotlin-v0.37.4-build.72`，
+  2026-12-09 发布），`adb install -r` 成功、数据保留，装完已启动验证
+  （进程活着、`topResumedActivity` 是它的 `MainActivity`）。
+  aston314 版最新仍是 0.2.188（12-05），MiniAct 最新仍是 v1.2（versionCode 70），都没动。
+- 这次 `adb connect` 直接连上、没再弹授权（和 12-07 那次不同）。
+- 电视的 IP 又变了（12-07 是 `.114`，12-10 是 `.111`），每次现查。
+- 下载的 APK 放在 `tmp/hongguo-tv/`，SHA256 用 release 里的 `SHA256SUMS` 校验过。
 - 查版本：`adb shell dumpsys package <包名> | grep -E 'versionName|versionCode'`。

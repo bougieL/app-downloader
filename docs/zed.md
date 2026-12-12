@@ -64,6 +64,10 @@ update-desktop-database ~/.local/share/applications/
   `zed-remote-server-linux-x86_64.gz` 同步更新到 `~/.local/bin/zed-remote-server`。
   图标装在 `~/.local/share/icons/hicolor/`，桌面入口 `~/.local/share/applications/dev.zed.Zed.desktop`
   是把 `TryExec`/`Exec`/`Icon` 改成绝对路径的那份。
+- **本机状态（2026-12-11 升级）**：同 tar.gz 方式，从 `v1.32.0` 的 `zed-linux-x86_64.tar.gz` 升级
+  （1.31.0 → 1.32.0），旧目录挪到 `~/.local/zed.app.bak-v1.31.0`（更早还有一份
+  `~/.local/zed.app.bak-v1.29.2`，确认新版没问题后可以删）。
+  `~/.local/bin/zed-remote-server` 现在不存在，所以这次没动远程服务端。
 - 上一台机器（Debian 13 / amd64）上装的是 `v1.28.1`，同样是 tar.gz 方式、同样在 `~/.local/zed.app`。
 
 ## 配置

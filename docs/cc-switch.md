@@ -70,6 +70,10 @@ sudo dnf install ./CC-Switch-v<版本>-Linux-x86_64.rpm
   （`sudo dnf install ./CC-Switch-v4.0.50-Linux-x86_64.rpm`），
   升级时实例正在运行，rpm 直接覆盖装成功，**重启 cc-switch 后才会跑上 4.0.50**。
   dnf 事务末尾依旧是那两条 Warning（本地包跳过 OpenPGP 检查、offline transaction 作废），属正常。
+- **本机状态（2026-12-11 升级，Fedora 45 / x86_64）**：rpm 从 4.0.50 升到 **4.0.52**
+  （`sudo dnf install ./CC-Switch-v4.0.52-Linux-x86_64.rpm`，和 opencode 桌面端的 rpm 同一事务装），
+  升级时实例正在运行，rpm 直接覆盖装成功，**重启 cc-switch 后才会跑上 4.0.52**。
+  release 没有 checksums 文件，用 GitHub API 的资产大小（22952289 字节）核对过下载没被截断。
 - **本机状态（2026-11-18 核实，另一台机器）**：Fedora 45 (Workstation) / x86_64，
   `sudo dnf install ./CC-Switch-v4.0.35-Linux-x86_64.rpm` 装的 rpm，
   `rpm -q cc-switch` 显示 `cc-switch-4.0.35-1.x86_64`，装在 `/usr/bin/cc-switch`，

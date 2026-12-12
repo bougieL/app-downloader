@@ -166,3 +166,13 @@ pnpm 全局在 `~/.local/share/pnpm`）要进 PATH；本机统一加在
   注意 npm 全局列表里剩下的 `npm` 和 `corepack` 是 **Node.js 发行版自带的**
   （就在 node 安装目录的 `lib/node_modules` 里），不是用 npm 装的用户包，
   迁到 pnpm 也没意义——它们本来就是 node 的一部分。
+
+- **本机状态（2026-12-12 重新用 pnpm 安装）**：pnpm 全局 bin 目录 `~/.local/share/pnpm/bin` 当时是空的
+  （之前的 pnpm 那份已不在），用下面这条重装成 **pnpm 装的**，版本 **1.10.0**：
+
+  ```bash
+  pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @earendil-works/pi-coding-agent@latest
+  ```
+
+  环境：mise 管的 pnpm **12.28.0**、node **24.24.0**；`pnpm bin -g` 是 `~/.local/share/pnpm/bin`，
+  `pnpm root -g` 是 `~/.local/share/pnpm/global/v11`；交互式 zsh 里 `command -v pi` 已能直接找到。

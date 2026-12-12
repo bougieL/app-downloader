@@ -143,6 +143,9 @@ oh-my-zsh 自带 `opencode` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里加 `
   也不要用 pnpm/npm 装（会跟脚本装的那份抢同一个命令名）。
   `~/.opencode/bin` 要在 PATH 里，本机由
   `~/.oh-my-zsh/custom/conf/project-cli.zsh` 统一管理。
+- **本机状态（2026-12-11 核实）**：`~/.opencode/bin/opencode` 已经不存在，`command -v opencode` 也查不到，
+  独立的 CLI 现在**没装**（只剩桌面端 rpm 自带的 `/opt/OpenCode/resources/opencode-cli`）。
+  上面 2026-12-05 那条记录已过期；要装回 CLI 再按「安装脚本」那条走。
 
 ## 桌面客户端（与 CLI 是两套东西）
 
@@ -174,6 +177,11 @@ Debian/Ubuntu 系用 `.deb`（`sudo dpkg -i <包>`），想免安装就用 `.App
 桌面端自带自动更新（1.x 时代是 Electron 独立进程，会从 1.19.6 直升 2.3.2，
 用 `pkexec` 调 `dnf install` 完成），更新完要**完全退出再重开**，
 否则还在跑旧版本的代码。
+
+**本机状态（2026-12-11 升级）**：桌面端 rpm 从 2.4.6 升到 **2.5.1**，从 GitHub Release v2.5.1
+下载 `opencode-desktop-linux-x86_64.rpm`（231 MB），`sha256sum -c --ignore-missing SHA256SUMS`
+通过后 `sudo dnf install -y` 装上。升级时桌面端在运行（`opencode-cli serve` 进程还跑着 2.4.6），
+要完全退出再重开才用上新版本。
 
 两者会共用同一批数据目录，卸载时别连 CLI 一起删了：
 

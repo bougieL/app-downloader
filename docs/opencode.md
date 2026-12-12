@@ -24,7 +24,7 @@ opencode 没有"标准安装方式"，下面每种都有人用。**装的时候�
 | --- | --- | --- |
 | 安装脚本 | 真实路径含 `/.opencode/bin/` | `curl -fsSL https://opencode.ai/v2/install \| bash` |
 | npm | 全局列表里有 `opencode-ai` 或 `@opencode/cli` | `npm install -g <包名>@latest`（1.x 是 `opencode-ai`，2.x 是 `@opencode/cli`） |
-| pnpm | 全局列表里有对应包 | `pnpm add -g <包名>@latest`；2.x 需要 `pnpm add -g --allow-build=@opencode/cli @opencode/cli@latest` |
+| pnpm | 全局列表里有对应包 | `pnpm add -g <包名>@latest`；1.x 和 2.x 都带 postinstall 脚本，pnpm v12 默认拦截，需要补 `pnpm approve-builds --global <包名>`（或安装时加 `--allow-build=<包名>`），否则命令能找到但一跑就报 postinstall 没执行 |
 | bun | 全局列表里有对应包 | `bun install -g --trust <包名>@latest` |
 | brew | 真实路径含 `/Cellar/opencode` | `brew upgrade <当初装的那个 formula>` |
 | mise | `mise ls` 里有 opencode | `mise upgrade opencode` |
@@ -145,7 +145,14 @@ oh-my-zsh 自带 `opencode` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里加 `
   `~/.oh-my-zsh/custom/conf/project-cli.zsh` 统一管理。
 - **本机状态（2026-12-11 核实）**：`~/.opencode/bin/opencode` 已经不存在，`command -v opencode` 也查不到，
   独立的 CLI 现在**没装**（只剩桌面端 rpm 自带的 `/opt/OpenCode/resources/opencode-cli`）。
-  上面 2026-12-05 那条记录已过期；要装回 CLI 再按「安装脚本」那条走。
+  上面 2026-12-05 那条记录已过期。
+- **本机状态（2026-12-12 重装）**：先装了 pnpm 的 1.x（`opencode-ai` 1.19.6），同日换到
+  **pnpm 装的 2.x**（`@opencode/cli` 2.5.1），1.x 已卸载，`pnpm ls -g` 里只有 2.x。
+  更新走 pnpm 那一条：`pnpm add -g --allow-build=@opencode/cli @opencode/cli@latest`。
+  1.x 那次安装踩的坑：pnpm v12 拦 postinstall（`opencode --version` 报
+  `Error: opencode-ai's postinstall script was not run.`），
+  `pnpm approve` 在非交互终端跑不了，用 `pnpm approve-builds --global opencode-ai` 批准后正常；
+  2.x 用 `pnpm add -g --allow-build=@opencode/cli @opencode/cli` 一步到位，不用再批准。
 
 ## 桌面客户端（与 CLI 是两套东西）
 

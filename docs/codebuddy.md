@@ -219,6 +219,11 @@ pnpm 装的话全局 bin 目录（`~/.local/share/pnpm`）也要进。本机统�
   @tencent-ai/codebuddy-code@<版本>`（`@latest` 可能解析到旧版本，钉显式版本号最稳，
   见 codex 文档 2026-12-05 那条）。
   codebuddy 没有 shell 补全，PATH 靠 `~/.oh-my-zsh/custom/conf/project-cli.zsh` 生效。
+- **本机状态（2026-12-12 重装）**：重装为 **pnpm 装的 2.191.0**（此前版本已卸），
+  可执行文件在 `~/.local/share/pnpm/bin/codebuddy`。安装命令：
+  `pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @tencent-ai/codebuddy-code@2.191.0`
+  （钉显式版本号 + 闸门参数，理由见上面 2026-11-10 / 12-05 那两条）。
+  更新沿用同样写法换版本号，或 `pnpm add -g @tencent-ai/codebuddy-code@<新版本>`。
 - **`pnpm update -g <包>` 不会升到 npm 上的 `latest`**（2026-11-12 实测）：
   跑 `pnpm update -g @tencent-ai/codebuddy-code` 之后版本仍是 2.181.0，
   而 npm 上 `latest` 已经是 2.183.0。改用 `pnpm add -g <包>@latest` 才升到 2.183.0。

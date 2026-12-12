@@ -1,6 +1,6 @@
 ---
 name: download-app
-description: 安装或更新开源应用与命令行工具。桌面客户端从 GitHub Release 下载安装（Clash Verge Rev、CC Switch 等）；CLI 工具（opencode、pi、codex、claude 等 coding agent）按 docs/ 里记录的安装方式处理，更新时先检测原安装方式并沿用它。
+description: 安装或更新开源应用与命令行工具。桌面客户端从 GitHub Release 下载安装（Clash Verge Rev 等）；CLI 工具（opencode、pi、codex、claude 等 coding agent）按 docs/ 里记录的安装方式处理，更新时先检测原安装方式并沿用它。
 ---
 
 # 从 GitHub 下载应用

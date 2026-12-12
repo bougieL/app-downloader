@@ -14,7 +14,6 @@
 在 Claude Code 里直接说：
 
 - “下载 Clash Verge Rev”
-- “装一下 CC Switch”
 - “更新 opencode”
 
 Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补一份文档，然后按当前平台挑选 release 资产、校验并安装。
@@ -24,7 +23,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 | 应用 | 仓库 | 类型 |
 | --- | --- | --- |
 | [Clash Verge Rev](docs/clash-verge.md) | clash-verge-rev/clash-verge-rev | 桌面客户端 |
-| [CC Switch](docs/cc-switch.md) | farion1231/cc-switch | 桌面客户端 |
+| [magpie](docs/magpie.md) | yetone/magpie | 桌面客户端 + CLI（agent 模型池 / 本地网关） |
 | [Zed](docs/zed.md) | zed-industries/zed | 桌面客户端 |
 | [Wake](docs/wake.md) | iAmCorey/Wake | 桌面客户端 |
 | [PiliPlus](docs/piliplus.md) | bggRGjQaUbCoE/PiliPlus | 桌面客户端（B 站第三方客户端，原生渲染非 WebView） |

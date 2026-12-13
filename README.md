@@ -64,7 +64,8 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 
 按场景分类的文档：
 
-- `docs/tv/`：电视端应用（Aerial TV、Moonlight、SmartTube 等）。
+- `docs/tv/`：电视端应用（Aerial TV、Moonlight、SmartTube、[FongMi 影视](docs/tv/fongmi.md)、
+  [Nova](docs/tv/nova.md) 等）。
 - `docs/games/`：游戏相关（[Steam](docs/games/steam.md) 的音频链路与爆音修复等）。
 - `docs/waydroid/`：Waydroid 安卓容器（[README](docs/waydroid/README.md) 讲宿主、镜像和 ARM 转译层）。
 - `docs/pc-games/`：PC 上的主机游戏模拟器与游戏移植（[Lichii](docs/pc-games/lichii.md) 的 Release 资产规则与安装、[TotK Recomp](docs/pc-games/totk-recomp.md) 的 Setup 安装器与更新、[Savage Wind Recomp](docs/pc-games/botw-recomp.md) 与 [Longshot](docs/pc-games/longshot.md) 的静态重编译版）。

@@ -169,8 +169,8 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
   但 mDNS 里 `_adb._tcp` 记录还在（还带着旧 IP 和端口），
   此时 `ip neigh` 显示 INCOMPLETE、`adb connect` 报 `failed to connect` 或
   `No route to host`。**先唤醒电视再连**，连上之后就会正常。
-- **电视的 IP 会变，别写死**：DHCP 续租/重连就换（本机实测 2026-11-25 是 `192.168.8.114`，
-  11-28 变成 `192.168.8.107`）。每次先查再连。
+- **电视的 IP 会变，别写死**：DHCP 续租/重连就换（本机实测一个月内换过三次）。
+  每次先查再连。
 - **用 mDNS 找电视的 IP**（不用问人）：Android 无线调试广播的服务名就叫 `Android.local`：
 
   ```bash
@@ -190,14 +190,18 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
 - 内容源走红果官方接口，账号/播放数据与手机版红果不互通，遇版权下架属正常。
 - 第三方客户端，GitHub 不校验 APK，安装风险自担。
 
-## 本机状态（2026-12-10 更新）
+## 本机状态（2026-12-13 更新）
 
 - 电视：小米 MiTV-MFTR0，Android 14，无线调试开着（端口 5555）。
+- 2026-12-13 升级：只有 jycao2 版有新版本，**0.37.4+72 → 0.37.5+73**（release
+  `kotlin-v0.37.5-build.73`，2026-12-13 发布），`adb install -r` 成功、数据保留，
+  全程未启动应用。release 附的 `SHA256SUMS` 校验通过。
+  aston314 版最新仍是 0.2.188，MiniAct 最新仍是 v1.2（versionCode 70），都没动。
 - 2026-12-10 升级：只有 jycao2 版有新版本，**0.37.3+71 → 0.37.4+72**（release `kotlin-v0.37.4-build.72`，
   2026-12-09 发布），`adb install -r` 成功、数据保留，装完已启动验证
   （进程活着、`topResumedActivity` 是它的 `MainActivity`）。
   aston314 版最新仍是 0.2.188（12-05），MiniAct 最新仍是 v1.2（versionCode 70），都没动。
 - 这次 `adb connect` 直接连上、没再弹授权（和 12-07 那次不同）。
 - 电视的 IP 又变了（12-07 是 `.114`，12-10 是 `.111`），每次现查。
-- 下载的 APK 放在 `tmp/hongguo-tv/`，SHA256 用 release 里的 `SHA256SUMS` 校验过。
+- 下载的 APK 放在 `tmp/hongguo-tv/`（12-13 那次放 `tmp/jycao2/`），SHA256 用 release 里的 `SHA256SUMS` 校验过。
 - 查版本：`adb shell dumpsys package <包名> | grep -E 'versionName|versionCode'`。

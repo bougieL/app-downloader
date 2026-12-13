@@ -57,8 +57,12 @@ adb shell dumpsys package <包名> | grep -E 'versionName=|versionCode=|lastUpda
 不确定某个包是什么应用时：`adb pull $(adb shell pm path <包名> | head -1 | sed 's/package://')`
 拉下来用 aapt2 读 `application-label`。
 
-## 本机状态（2026-12-08 更新）
+## 本机状态（2026-12-13 更新）
 
+- 2026-12-13 检查：五个应用全部已是最新，无升级动作。
+  上游 `frost819/BV` 的 `releases/latest` 现在指向 v1.x tag（newBV），老序列的 r909
+  要用 `gh api repos/frost819/BV/releases/tags/r909` 取，asset 名 `BV_908_0.3.17.r908...universal.apk`
+  （**tag 是 r909，asset 文件名却是 r908**）。旧 BV 装的是 r892，不在升级范围。
 - 新装 `dev.frost819.newbv` 1.2.3（r244），与旧 BV 共存，旧版未动；
   旧版 r892 的 APK 留在 `tmp/blbl/` 作回滚。
 - BiliTV 替换为上游 v1.2.2 tag 的包（版本号仍显示 1.2.1，见上），替换后启动验证正常。

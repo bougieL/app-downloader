@@ -153,6 +153,10 @@ oh-my-zsh 自带 `opencode` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里加 `
   `Error: opencode-ai's postinstall script was not run.`），
   `pnpm approve` 在非交互终端跑不了，用 `pnpm approve-builds --global opencode-ai` 批准后正常；
   2.x 用 `pnpm add -g --allow-build=@opencode/cli @opencode/cli` 一步到位，不用再批准。
+- **本机状态（2026-12-17 升级）**：`pnpm up -g --latest` 和 `pnpm add -g @opencode/cli@latest`
+  两次都还是装回 **2.5.1**（`pnpm view @opencode/cli version` 已经是 2.6.1，`@latest` 没解析到新版），
+  显式写版本号 `pnpm add -g @opencode/cli@2.6.1` 才升上去。**`@latest` 不生效时先 `pnpm view` 看真实
+  最新版，再显式指定版本号**，别以为已经升过了。
 
 ## 桌面客户端（与 CLI 是两套东西）
 

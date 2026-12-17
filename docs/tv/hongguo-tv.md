@@ -6,10 +6,10 @@
 | 包名 | 仓库 | 版本 | 说明 |
 | --- | --- | --- | --- |
 | `rocks.aston.hongguotv` | [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) | 0.2.188 | 1654★，最活跃，多端（TV/webOS/Mac/Win/Linux） |
-| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.4+72 | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
+| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.6+75 | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
 | `dev.miniact.nativeapp` | [xy6176/miniact-tv](https://github.com/xy6176/miniact-tv) | 1.2.0（versionCode 70） | 无广告，遥控追剧/选集/续播；正式版已改成 v1.1 / v1.2 这种版本号 |
 
-三个包名互不相同，可共存。版本号截至 2026-12-10 更新。
+三个包名互不相同，可共存。版本号截至 2026-12-17 更新。
 
 ## 准备 adb
 
@@ -165,6 +165,10 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
 
 ## 注意
 
+- **`unauthorized` / `failed to authenticate` 不一定是要去电视上点允许**：2026-12-17 首次
+  `adb connect` 报 `failed to authenticate to <电视IP>:5555`、`adb devices` 显示
+  `unauthorized`，但之前这台电脑已授权过、电视上也没弹框。`adb kill-server` 后重新
+  `adb connect` 重试两次就变成 `device`，期间没动电视。先重试一到两次再考虑去电视上找授权框。
 - **电视睡着时 adb 连不上，别误判成「没开无线调试」**：电视休眠后 adbd 不监听，
   但 mDNS 里 `_adb._tcp` 记录还在（还带着旧 IP 和端口），
   此时 `ip neigh` 显示 INCOMPLETE、`adb connect` 报 `failed to connect` 或
@@ -190,9 +194,15 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
 - 内容源走红果官方接口，账号/播放数据与手机版红果不互通，遇版权下架属正常。
 - 第三方客户端，GitHub 不校验 APK，安装风险自担。
 
-## 本机状态（2026-12-13 更新）
+## 本机状态（2026-12-17 更新）
 
 - 电视：小米 MiTV-MFTR0，Android 14，无线调试开着（端口 5555）。
+- 2026-12-17 升级：只有 jycao2 版有新版本，**0.37.5+73 → 0.37.6+75**（release
+  `kotlin-v0.37.6-build.75`，2026-12-16 发布，versionCode 10673 → 10675），
+  `adb install -r` 成功、数据保留，全程未启动应用。release 附的 `SHA256SUMS` 校验通过。
+  aston314 版最新仍是 0.2.188，MiniAct 最新仍是 v1.2（versionCode 70），都没动。
+- 这次首次 `adb connect` 报 `failed to authenticate` / `unauthorized`，
+  `adb kill-server` 后重连两次才变成 `device`（见「注意」）。
 - 2026-12-13 升级：只有 jycao2 版有新版本，**0.37.4+72 → 0.37.5+73**（release
   `kotlin-v0.37.5-build.73`，2026-12-13 发布），`adb install -r` 成功、数据保留，
   全程未启动应用。release 附的 `SHA256SUMS` 校验通过。

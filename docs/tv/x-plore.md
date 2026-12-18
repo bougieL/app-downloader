@@ -4,9 +4,10 @@
 - 许可证：专有（付费解锁高级功能）
 
 Lonely Cat Games 出品的双栏文件管理器（SMB/FTP/SFTP/WebDAV/云盘）。
-**不走 GitHub**（无仓库、无 release），APK 只从官网 WordPress 下载管理器分发，
-下载链接形如 `https://www.lonelycatgames.com/download/x-plore-<版本>-apk` 页面里的
-`?wpdmdl=<id>&refresh=<token>` 直链，版本号看页面正文（如 4.46.00）。
+**不走 GitHub**（无仓库、无 release），APK 只从官网 WordPress 下载管理器分发。
+下载页是 `https://www.lonelycatgames.com/download/<版本号点改连字符>`（如 4.53.08 →
+`/download/4-53-08`；写成 `x-plore-4-53-08` 这种会 404），页面里的直链带一次性
+`?wpdmdl=<id>&refresh=<token>` 参数，版本号看页面正文（如 4.53.08）。
 
 ## 更新（adb）
 
@@ -17,6 +18,9 @@ adb install -r Xplore-<版本>.apk
 ```
 
 查当前版本：`adb shell dumpsys package com.lonelycatgames.Xplore | grep versionName`。
+
+2026-12-18 实测：4.46.00 → 4.53.08（versionCode 44600 → 45308），`adb install -r` 成功，
+数据保留，全程未启动应用。
 
 ## 注意：签名坑（2026-11 实测）
 

@@ -35,8 +35,10 @@ adb install -r tmp/fongmi/leanback-armeabi_v7a.apk
 - 配置（接口地址、解析设置）存在应用数据里，`install -r` 保留；换包名才会丢。
 - 装 `mobile-*.apk` 会用手机端替换电视端（同包名），TV 上别选错。
 
-## 本机状态（2026-12-13 更新）
+## 本机状态（2026-12-18 更新）
 
 - 电视：小米 MiTV-MFTR0，Android 14，armeabi-v7a。
+- 2026-12-18 升级：**5.9.3（versionCode 593）→ 5.9.6（versionCode 596）**，
+  `adb install -r` 成功，配置保留，全程未启动应用。
 - 2026-12-13 升级：**5.6.3（versionCode 563）→ 5.9.3（versionCode 593）**，
   `adb install -r` 成功，配置保留，全程未启动应用。

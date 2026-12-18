@@ -44,9 +44,11 @@ adb shell cmd package compile -m speed -f app.orchard.tv
 - 个别机型（创维小湃 P3 盒子、OPPO K9 等）要改包名才能装/接管 HOME，README 的
   设备兼容表里有逐机型笔记，装前先查。
 
-## 本机状态（2026-12-13 更新）
+## 本机状态（2026-12-18 更新）
 
 - 电视：小米 MiTV-MFTR0，Android 14，armeabi-v7a。
+- 2026-12-18 升级：**2.28（versionCode 186）→ 2.33（versionCode 193）**，
+  `adb install -r` 成功，桌面启动器数据保留，全程未启动应用。
 - 2026-12-13 升级：**1.86（versionCode 118）→ 2.28（versionCode 186）**，
   `adb install -r` 成功，桌面启动器数据保留，全程未启动应用。
 - release 资产只有 `aerial-standard.apk` / `aerial-guard.apk` / `aerial-lite.apk` 三个，

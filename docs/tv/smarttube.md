@@ -22,5 +22,5 @@ adb install -r tmp/smarttube/SmartTube_stable_<版本>_armeabi-v7a.apk
 tag 名不带 v 前缀且带渠道后缀（如 `32.71s`），versionName 是纯数字（`32.71`）。
 
 实测 2026-11：30.82 → 32.71（armeabi-v7a）正常升级，数据保留。
-2026-12-13：32.71（versionCode 2461）→ 32.80（versionCode 2470），`adb install -r` 成功，
-全程未启动应用。
+2026-12-13：32.71（versionCode 2461）→ 32.80（versionCode 2470），`adb install -r` 成功。
+2026-12-18：32.80（2470）→ 32.99（2489，tag `32.99s`），`adb install -r` 成功，全程未启动应用。

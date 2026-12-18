@@ -169,7 +169,9 @@ pnpm 全局 bin 目录（`~/.local/share/pnpm`）要进 PATH；本机统一加�
 - pnpm / bun / yarn 装的不受 mise node 前缀影响，只要 `node` 在 PATH 上就能跑。
 - 需要 Node.js >= 18；版本太低会在启动时报 engines 错误。
 - 同一台机器装过多个 `mmx` 时用 `which -a mmx` 查重复安装。
-- **本机状态（2026-12-05 升级）**：pnpm 装的（`~/.local/share/pnpm/global/v11`），版本 **1.0.31**，
-  从 1.0.29 升上来，同样是靠 `--config.minimumReleaseAge=0` 才升上去的。
+- **本机状态（2026-12-17 全新安装）**：pnpm 装的（全局目录在 `~/.local/share/pnpm` 下），版本 **1.0.31**。
+  安装命令 `pnpm add -g --config.minimumReleaseAge=0 mmx-cli@latest`，一次装到最新。
+  包本身没有 `install` / `postinstall` 脚本，所以不需要 `--ignore-scripts`。
+  之前（2026-11-10 / 12-05）也是 pnpm 装的，从 1.0.29 升到 1.0.31 同样靠 `--config.minimumReleaseAge=0`。
 - **`pnpm update -g` 不会升到 npm 上的 `latest`**（2026-11-12 实测）：
   `pnpm update -g mmx-cli` 装完还是 1.0.28，`pnpm add -g mmx-cli@latest` 才升到 1.0.29。

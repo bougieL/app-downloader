@@ -24,7 +24,7 @@ description: 每次运行从 docs/ 已收录的应用实时归纳兴趣方向（
 第一步，读这些文件拿到"当前收录了什么"：
 
 - `README.md` 的应用表（应用、仓库、类型）
-- `docs/games/README.md`、`docs/pc-games/README.md`、`docs/waydroid/README.md`
+- `docs/games/README.md`、`docs/pc-games/README.md`、`docs/waydroid/README.md`、`docs/mobile/README.md`
 - `docs/tv/` 没有 README，看文件名即可
 
 第二步，把收录的应用聚类成若干**兴趣方向**。聚类看这些信号——只是提示，

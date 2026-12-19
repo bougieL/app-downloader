@@ -5,11 +5,11 @@
 
 | 包名 | 仓库 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| `rocks.aston.hongguotv` | [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) | 0.2.189 | 1654★，最活跃，多端（TV/webOS/Mac/Win/Linux） |
-| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.6+75 | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
+| `rocks.aston.hongguotv` | [aston314/hongguo-tv-releases](https://github.com/aston314/hongguo-tv-releases) | 0.2.191 | 1654★，最活跃，多端（TV/webOS/Mac/Win/Linux） |
+| `com.hongguotv.nativeapp` | [jycao2/hongguoTV](https://github.com/jycao2/hongguoTV) | 0.37.7+76 | 189★，Kotlin 原生约 2.9MB，支持 WebDAV/NAS 本地库与类 TVBox 自加源；release 发在 [hongguoTV-updates](https://github.com/jycao2/hongguoTV-updates) |
 | `dev.miniact.nativeapp` | [xy6176/miniact-tv](https://github.com/xy6176/miniact-tv) | 1.2.0（versionCode 70） | 无广告，遥控追剧/选集/续播；正式版已改成 v1.1 / v1.2 这种版本号 |
 
-三个包名互不相同，可共存。版本号截至 2026-12-18 更新。
+三个包名互不相同，可共存。版本号截至 2026-12-19 更新。
 
 ## 准备 adb
 
@@ -194,8 +194,14 @@ adb install -r tmp/hongguo-tv/MiniAct-1.2.0-70.apk
 - 内容源走红果官方接口，账号/播放数据与手机版红果不互通，遇版权下架属正常。
 - 第三方客户端，GitHub 不校验 APK，安装风险自担。
 
-## 本机状态（2026-12-18 更新）
+## 本机状态（2026-12-19 更新）
 
+- 2026-12-19 升级：aston314 版 **0.2.189 → 0.2.191**（release `v0.2.191`，2026-12-19 发布，
+  versionCode 188 → 190），jycao2 版 **0.37.6+75 → 0.37.7+76**（release
+  `kotlin-v0.37.7-build.76`，2026-12-18 发布，versionCode 10675 → 10676），
+  两家 `adb install -r` 都成功、数据保留，全程未启动应用，SHA256 校验通过。
+  MiniAct 仍是 v1.2（versionCode 70），没动。
+- 这次 `adb kill-server` 后一次 `adb connect` 就连上、没弹授权；电视 IP 仍是每次现查（占位示例 192.0.2.10，以现场查到的为准）。
 - 电视：小米 MiTV-MFTR0，Android 14，无线调试开着（端口 5555）。
 - 2026-12-18 升级：只有 aston314 版有新版本，**0.2.188 → 0.2.189**（release `v0.2.189`，
   2026-12-18 发布），`adb install -r` 成功、数据保留，全程未启动应用。

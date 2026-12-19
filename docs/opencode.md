@@ -158,13 +158,30 @@ oh-my-zsh 自带 `opencode` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里加 `
   显式写版本号 `pnpm add -g @opencode/cli@2.6.1` 才升上去。**`@latest` 不生效时先 `pnpm view` 看真实
   最新版，再显式指定版本号**，别以为已经升过了。
 
+- **本机状态（2026-12-19 升级）**：桌面端 rpm 从 2.5.1 升到 **2.6.4**（CLI 仍是 pnpm 装的 2.6.1，
+  两者独立，升级桌面端不影响 CLI）。做法和 12-11 那次一样：从 GitHub Release v2.6.4
+  下载 `opencode-desktop-linux-x86_64.rpm`（163 MB）到 `tmp/`，`sha256sum -c --ignore-missing SHA256SUMS`
+  通过后 `sudo dnf install -y ./opencode-desktop-linux-x86_64.rpm` 原地升级。桌面端当时没在运行，
+  没有中断任何进程。
+- **本机状态（2026-12-19 升级 CLI）**：pnpm 的 `@opencode/cli` 从 2.6.1 升到 **2.6.4**，
+  这次 `pnpm view @opencode/cli version` 就是 2.6.4，直接
+  `pnpm add -g --allow-build=@opencode/cli @opencode/cli@2.6.4` 一次到位（postinstall 正常执行）。
+  桌面端和 CLI 现在同为 2.6.4，但仍是两份独立安装物。
+
+**2.6.4 不是纯 Rust 实现（2026-12-19 实测）**：npm 上的 `@opencode/cli` 仍是 TypeScript + Bun，
+装下来的 `bin/opencode.exe` 是 Bun 单文件可执行文件（strings 里能看到 `Bun v1.4.4`），
+同时链了 Rust 组件（`.comment` 里有 `rustc version 1.100.0-nightly`，二进制里有 tokio）。
+仓库里已有 Rust 移植 `packages/cli-rs`（Cargo workspace，版本 0.1.0），但还没作为 npm 包发布。
+桌面端主程序 `/usr/bin/opencode` 才是 Rust 编的（`rustc version 1.99.1`，自称 `opencode-rune`），
+内部仍带 Chromium/Electron 资源。
+
 ## 桌面客户端（与 CLI 是两套东西）
 
 OpenCode 另有官方桌面客户端（Electron 应用），和 CLI **是彼此独立的安装物**：
 
 | | 安装方式 | 位置 |
 | --- | --- | --- |
-| 桌面客户端 | 官方提供的 `.rpm` / `.deb` / `.AppImage` 三选一 | `/opt/OpenCode/`，包名 `opencode` |
+| 桌面客户端 | 官方提供的 `.rpm` / `.deb` / `.AppImage` 三选一 | `/opt/OpenCode/`（2.6.4 起主程序在 `/usr/bin/opencode`），包名 `opencode` |
 | CLI | 见上面的安装方式清单 | `~/.opencode/bin/` 等 |
 
 桌面端官方下载地址（自动更新器用的也是这三个 URL）：
@@ -196,6 +213,25 @@ Debian/Ubuntu 系用 `.deb`（`sudo dpkg -i <包>`），想免安装就用 `.App
 下载 `opencode-desktop-linux-x86_64.rpm`（231 MB），`sha256sum -c --ignore-missing SHA256SUMS`
 通过后 `sudo dnf install -y` 装上。升级时桌面端在运行（`opencode-cli serve` 进程还跑着 2.4.6），
 要完全退出再重开才用上新版本。
+
+**包结构变了（2.6.4 起，2026-12-19 实测）**：2.5.1 及更早把主程序放 `/opt/OpenCode/ai.opencode`、
+自带 CLI 放 `/opt/OpenCode/resources/opencode-cli`；**2.6.4 起**改成：
+
+| 路径 | 内容 |
+| --- | --- |
+| `/usr/bin/opencode` | 桌面端主程序（`opencode-rune <版本>`），`/opt/OpenCode/ai.opencode` 只是指向它的软链 |
+| `/usr/share/opencode/opencode-cli` | 桌面端自带的 CLI（`opencode v<版本>`） |
+| `/usr/share/opencode/opencode-cli.version` | 上面那个 CLI 的版本号 |
+
+两个坑：
+
+- **桌面端现在也占 `opencode` 这个命令名**（`/usr/bin/opencode`）。它跑起来是 GUI，不是终端 CLI，
+  `which -a opencode` 会同时看到包管理器装的那份。PATH 里谁靠前谁生效，本机 `~/.local/share/pnpm/bin`
+  在 `/usr/bin` 前面，所以 pnpm 的 CLI 仍然生效；哪天 PATH 顺序变了，敲 `opencode` 会直接弹桌面窗口。
+  判断当前生效的是哪份用 `opencode --version`：CLI 输出 `opencode v<版本>`，桌面端输出
+  `opencode-rune <版本>`。
+- **旧文档里的 `/opt/OpenCode/resources/opencode-cli` 已不存在**，脚本或笔记里引用它会报
+  `no such file or directory`，改用 `/usr/share/opencode/opencode-cli`。
 
 两者会共用同一批数据目录，卸载时别连 CLI 一起删了：
 
@@ -253,6 +289,9 @@ sudo rm -rf /opt/OpenCode
 **随包一起被删掉**。如果机器上没另外装过 CLI（`command -v opencode` 无输出），
 卸载后就没有 `opencode` 命令了，但上面那张表里的 CLI 数据目录（`~/.config/opencode`、
 `~/.local/share/opencode`、`~/.cache/opencode`）还在，要连数据一起清就单独删。
+
+2.6.4 起自带 CLI 在 `/usr/share/opencode/opencode-cli`，同样随包被删；另外桌面端主程序
+`/usr/bin/opencode` 也会被删掉，卸载后 PATH 上的 `opencode` 就只剩包管理器装的那份。
 
 ## 桌面端打不开：后台服务端口被占
 

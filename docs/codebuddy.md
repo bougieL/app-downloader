@@ -228,3 +228,7 @@ pnpm 装的话全局 bin 目录（`~/.local/share/pnpm`）也要进。本机统�
   跑 `pnpm update -g @tencent-ai/codebuddy-code` 之后版本仍是 2.181.0，
   而 npm 上 `latest` 已经是 2.183.0。改用 `pnpm add -g <包>@latest` 才升到 2.183.0。
   `pnpm update -g` 更像是「按当前锁定版本重装」，升版本要用 `pnpm add -g ...@latest`。
+- **本机状态（2026-12-19 升级）**：仍是 pnpm 装的，用
+  `pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @tencent-ai/codebuddy-code@2.191.3`
+  从 2.190.0 升到 **2.191.3**。升级时该工具正在运行，原地替换不影响当前进程，
+  但要重启工具才用上新版本。

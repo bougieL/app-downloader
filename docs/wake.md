@@ -49,3 +49,7 @@ deb 装到 `/usr/bin`，`Exec=wake` 裸名就能用，不受上面那个 PATH �
 - **本机状态（2026-12-05 升级）**：Fedora 45 / x86_64，tar.gz 里带 `install.sh` 装的，
   `wake` / `wake-cli` / `wake-mcp` 在 `~/.local/bin/`，桌面项 `~/.local/share/applications/wake.desktop`。
   0.10.2 → 0.10.4（`releases/latest` 为 `v0.10.4`）；升级时 `wake` GUI 没在运行，`install.sh` 直接覆盖。
+- **本机状态（2026-12-19 升级）**：tar.gz 里带 `install.sh` 那套，0.10.4 → **0.10.5**
+  （`wake-cli --version` 核对，别用会开数据库的 `wake --version`）。
+  该 release 只有安装包、没有 checksum 资产，无法用 `sha256sum -c` 校验。
+  升级只替换文件，不启动 GUI。

@@ -142,3 +142,6 @@ magpie --version
   改成图标文件的绝对路径 `Icon=<家目录>/.local/share/icons/hicolor/256x256/apps/magpie.png`
   （不展开 `~`，必须写绝对路径），再执行 `update-desktop-database ~/.local/share/applications`；
   仍不显示就注销重登让 GNOME Shell 重读。脚本重装会重写 `.desktop`，届时需再改一次。
+- **本机状态（2026-12-19 升级）**：`magpie update` 自更新，0.1.6766 → **0.1.6767**。
+  脚本提示旧实例会在窗口闲置后或最多 10 分钟内自动切到新版（`magpie update --force` 可立即切换），
+  升级过程不打断在途请求；升级不打开 GUI，也不用手动重启。

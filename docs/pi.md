@@ -176,3 +176,7 @@ pnpm 全局在 `~/.local/share/pnpm`）要进 PATH；本机统一加在
 
   环境：mise 管的 pnpm **12.28.0**、node **24.24.0**；`pnpm bin -g` 是 `~/.local/share/pnpm/bin`，
   `pnpm root -g` 是 `~/.local/share/pnpm/global/v11`；交互式 zsh 里 `command -v pi` 已能直接找到。
+
+- **本机状态（2026-12-19 升级）**：仍是 pnpm 装的，用显式版本号
+  `pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @earendil-works/pi-coding-agent@1.10.0`
+  从 1.8.0 升到 **1.10.0**（`@latest` 此前会解析到旧版，钉版本号最稳）。

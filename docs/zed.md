@@ -69,6 +69,10 @@ update-desktop-database ~/.local/share/applications/
   `~/.local/zed.app.bak-v1.29.2`，确认新版没问题后可以删）。
   `~/.local/bin/zed-remote-server` 现在不存在，所以这次没动远程服务端。
 - 上一台机器（Debian 13 / amd64）上装的是 `v1.28.1`，同样是 tar.gz 方式、同样在 `~/.local/zed.app`。
+- **本机状态（2026-12-19 升级）**：tar.gz 整目录替换，1.31.0 → **1.33.0**，旧目录挪到
+  `~/.local/zed.app.bak-v1.31.0`（确认新版没问题后可删）。`~/.local/bin/zed` 软链路径不变不用重连；
+  `~/.local/share/applications/dev.zed.Zed.desktop` 里手工改成绝对路径的 `TryExec`/`Exec`/`Icon` 没被新版覆盖，
+  升级后重新核对仍是绝对路径即可。图标和 desktop 库已刷新，升级时没有运行中的 zed 进程。
 
 ## 配置
 

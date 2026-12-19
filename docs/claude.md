@@ -246,3 +246,7 @@ Claude Code **没有 shell 补全命令**（`claude --help` 里没有 `completio
   ```
 
   然后用 `which -a claude` 确认只剩 `~/.local/share/pnpm/bin/claude` 一个。
+
+- **本机状态（2026-12-19 升级）**：仍是 pnpm 装的，用
+  `pnpm add -g --force --config.minimumReleaseAge=0 --allow-build=@anthropic-ai/claude-code @anthropic-ai/claude-code@2.1.353`
+  从 2.1.337 升到 **2.1.353**；带 `--force` 是因为本地 manifest 锁着旧版本，不带时 pnpm 会判定无需重装。

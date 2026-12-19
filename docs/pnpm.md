@@ -168,3 +168,5 @@ pnpm completion zsh
 - **pnpm 12 的全局目录是哈希布局**：`~/.local/share/pnpm/global/v11/` 下不是
   `node_modules/<包名>`，而是一堆 `<hash>-<hash>-0` 目录 + 一个 `pnpm-workspace.yaml`，
   包名对不上目录名。查全局包用 `pnpm ls -g --depth=0`，别去猜目录名。
+- **本机状态（2026-12-19 升级）**：随 `mise upgrade` 从 12.28.0 升到 **12.30.1**
+  （mise 管的走 `mise upgrade pnpm`，不要用 `pnpm add -g pnpm@latest` 换方式）。

@@ -192,3 +192,9 @@ mise completion zsh > ~/.local/share/zsh/site-functions/_mise
   mise upgrade gh
   mise settings set aqua.github_attestations true
   ```
+
+- **本机状态（2026-12-19 升级）**：`mise self-update --yes` 从 2026.12.2 升到 **2026.12.11**
+  （不带 `--yes` 会交互式确认后取消，脚本/非交互里必须带上）。
+  随后 `mise upgrade` 一次升了 4 个工具：fzf 0.75.0→0.76.0、gh 2.106.1→2.108.0、
+  node 22.23.5→22.24.0、pnpm 12.28.0→12.30.1。这次 `gh` 没有触发 attestations 验证失败，
+  不用临时关 `aqua.github_attestations`。

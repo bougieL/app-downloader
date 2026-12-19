@@ -1,6 +1,6 @@
 ---
 name: download-app
-description: 安装或更新开源应用与命令行工具。桌面客户端从 GitHub Release 下载安装（Clash Verge Rev 等）；CLI 工具（opencode、pi、codex、claude 等 coding agent）按 docs/ 里记录的安装方式处理，更新时先检测原安装方式并沿用它。
+description: 安装或更新开源应用与命令行工具。桌面客户端从 GitHub Release 下载安装（Clash Verge Rev 等）；CLI 工具（pi、codex、claude 等 coding agent）按 docs/ 里记录的安装方式处理，更新时先检测原安装方式并沿用它。
 ---
 
 # 从 GitHub 下载应用
@@ -90,7 +90,7 @@ release 提供 `checksums.txt` / `SHA2-256SUMS` 时用 `sha256sum -c` 校验，�
 
 # 命令行工具（CLI）
 
-coding agent 这类 CLI（opencode、pi、codex、claude 等）**不走 GitHub Release 下载**，各有各的安装方式
+coding agent 这类 CLI（pi、codex、claude 等）**不走 GitHub Release 下载**，各有各的安装方式
 （安装脚本 / npm / pnpm / bun / brew / winget / 系统包管理器…）。
 
 ## 1. 找文档
@@ -134,7 +134,7 @@ readlink -f "$(command -v <命令>)"   # 真实路径（命令常是软链或包
 **必须沿用第 2 步检测出来的安装方式，不要换方式。** 换方式的后果：同一个命令名出现两份、
 PATH 上互相覆盖，或者升级命令去改了另一个包管理器的目录。
 
-优先用工具自带的更新命令（`opencode upgrade`、`codex update`、`claude update`、`pi update`）——
+优先用工具自带的更新命令（`codex update`、`claude update`、`pi update`）——
 它们内部就是按原方式更新。但它们的自动检测可能和实际情况不符，要和第 2 步的检测结果核对：
 
 - 自带命令检测失败，或它用的方式和检测结果不一致 → 按文档「安装方式清单」里的

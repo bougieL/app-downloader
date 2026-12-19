@@ -55,6 +55,6 @@ flatpak --user update com.moonlight_stream.Moonlight
 
 ## 注意
 
-- 仓库：<https://github.com/SunshineStream/Sunshine>，本机安装记录见 `docs/sunshine.md`。配对流程：客户端里添加主机 IP → 客户端显示一串 PIN → 在 Sunshine 的 Web UI（`https://localhost:47990`）里输入。
-- 本机已装 Sunshine（rpm 方式，见 `docs/sunshine.md`），本机 Moonlight 桌面版也可用来连本机 Sunshine 自测。
+- 主机端是 **Sunshine**（<https://github.com/SunshineStream/Sunshine>），release 提供 Fedora 45 的 x86_64 rpm。配对流程：客户端里添加主机 IP → 客户端显示一串 PIN → 在 Sunshine 的 Web UI（`https://localhost:47990`）里输入。
+- 本机目前没有装 Sunshine，本机的 Moonlight 桌面版要连的是别的电脑。
 - Moonlight 走的是 Sunshine / GameStream 协议，只在局域网或组网（VPN、Tailscale）内直连，不是自带中继的公网方案。

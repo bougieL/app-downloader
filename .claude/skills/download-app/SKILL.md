@@ -95,7 +95,7 @@ coding agent 这类 CLI（opencode、pi、codex、claude 等）**不走 GitHub R
 
 ## 1. 找文档
 
-先读 `docs/<应用名>.md`（opencode → `docs/opencode.md`，pi → `docs/pi.md`，codex → `docs/codex.md`，
+先读 `docs/<应用名>.md`（pi → `docs/pi.md`，codex → `docs/codex.md`，
 claude → `docs/claude.md`，herdr → `docs/herdr.md`）。文档里应该有「安装方式清单」「检测当前安装方式」「更新」三节。
 没有就照官方文档补一份。
 

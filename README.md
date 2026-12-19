@@ -36,7 +36,6 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 | [Tessera](docs/tessera.md) | bougieL/terminal-manager-releases | 桌面客户端 |
 | [Isle](docs/isle.md) | zickrian/isle | 桌面客户端（GNOME 信息岛） |
 | [Herdr CLI](docs/herdr.md) | herdrdev/herdr | CLI |
-| [OpenCode](docs/opencode.md) | anomalyco/opencode | CLI |
 | [Pi](docs/pi.md) | badlogic/pi-mono / earendil-works/pi | CLI |
 | [Codex CLI](docs/codex.md) | openai/codex | CLI |
 | [Claude Code](docs/claude.md) | anthropics/claude-code | CLI |
@@ -106,7 +105,7 @@ CLI 工具（opencode、pi、codex、claude 等）不走 GitHub Release 下载�
 本项目装的 CLI 工具都要能在 zsh 下直接用、最好还能按 Tab 补全。
 统一由 `~/.oh-my-zsh/custom/conf/project-cli.zsh` 管理：
 
-- **PATH**：各工具的安装目录（`~/.local/bin`、`~/.opencode/bin`、mise 的 shims、
+- **PATH**：各工具的安装目录（`~/.local/bin`、mise 的 shims、
   pnpm 全局目录等）都加进 `path`；
 - **补全**：工具提供了 `completion` 子命令的，把补全写到
   `~/.local/share/zsh/site-functions/_<命令>`，该目录在 `fpath` 里，由 `compinit` 自动注册；

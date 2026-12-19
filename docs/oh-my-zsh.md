@@ -111,9 +111,8 @@ git -C ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions pull
 
 - 主题：`robbyrussell`（omz 内置）。
 - 第三方插件：`zsh-autosuggestions`、`zsh-syntax-highlighting`、`zsh-completions`、`fzf-tab`。
-- omz 内置插件里额外启用了：`fzf`、`zoxide`、`opencode`、`codex`——前两个给 fzf / zoxide
-  接上补全和快捷键，后两个**自带补全生成**（`codex completion zsh`、
-  `opencode --get-yargs-completions`），不用手动配。
+- omz 内置插件里额外启用了：`fzf`、`zoxide`、`codex`——前两个给 fzf / zoxide
+  接上补全和快捷键，`codex` **自带补全生成**（`codex completion zsh`），不用手动配。
 - 配套的 CLI 工具用 mise 装：`fzf`、`zoxide`、`eza`、`fd`、`ripgrep`。
 - 自定义文件：`~/.oh-my-zsh/custom/aliases.zsh`（alias，omz 自动加载）、
   `~/.oh-my-zsh/custom/conf/project-cli.zsh`（本项目 CLI 工具的 PATH 与补全，
@@ -128,7 +127,7 @@ git -C ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions pull
 `~/.oh-my-zsh/custom/conf/project-cli.zsh` 里管：
 
 1. **PATH**：把各工具的安装目录加进 `path`——
-   `~/.local/bin`（脚本安装的 claude / herdr / herdr-core 等）、`~/.opencode/bin`、
+   `~/.local/bin`（脚本安装的 claude / herdr / herdr-core 等）、
    `~/.local/share/pnpm/bin`（pnpm 全局包的可执行文件）、`~/.cargo/bin`，
    再加上 mise 的 shims。
 2. **补全**：把工具生成的补全写到 `~/.local/share/zsh/site-functions/_<命令>`，
@@ -142,7 +141,6 @@ git -C ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions pull
 | `herdr` | `herdr completion zsh` | 官方脚本装 |
 | `tailscale` | `tailscale completion zsh` | dnf 装 |
 | `codex` | omz 内置 `codex` 插件 | 自动生成到 omz 缓存目录 |
-| `opencode` | omz 内置 `opencode` 插件 | 实时问 CLI，不落盘 |
 | `claude` / `pi` / `mmx` / `codebuddy` | 无 | 上游没有提供 shell 补全 |
 | `herdr-core` / `hc` / `wake-cli` / `photocraft-cli` / `zed-remote-server` / `vinput` | 无 | 随桌面应用一起装的 CLI，没有补全脚本，靠 PATH 生效 |
 

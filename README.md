@@ -8,6 +8,8 @@
 - `docs/tv/`、`docs/games/`：按使用场景分类的文档，各文件仍按应用划分。
 - `.claude/skills/download-app/SKILL.md`：下载 skill，告诉 Claude 如何查 release、挑资产、校验并安装；
   CLI 工具走同一套文档，额外强调更新时先检测原安装方式。
+- `.claude/skills/find-projects/SKILL.md`：发现 skill，每次运行从 docs/ 收录的应用实时归纳兴趣方向（不写死），
+  用 `gh search repos` 找近一周内有 push 的新项目（排除已收录仓库），按固定模板输出推荐清单。
 
 ## 用法
 
@@ -15,6 +17,7 @@
 
 - “下载 Clash Verge Rev”
 - “更新 opencode”
+- “找找最近有什么值得装的新项目”
 
 Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补一份文档，然后按当前平台挑选 release 资产、校验并安装。
 

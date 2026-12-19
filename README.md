@@ -47,6 +47,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 | [Oh My Zsh](docs/oh-my-zsh.md) | ohmyzsh/ohmyzsh | Shell 框架 |
 | [PhotoCraft](docs/photocraft.md) | storytold/photocraft | 桌面客户端 |
 | [Flameshot](docs/flameshot.md) | flameshot-org/flameshot | 桌面客户端（截图） |
+| [Moonlight 桌面版](docs/moonlight-qt.md) | moonlight-stream/moonlight-qt | 桌面客户端（游戏串流客户端，Flatpak） |
 | [Ghostty](docs/ghostty.md) | ghostty-org/ghostty | 桌面客户端 |
 | [Lichii](docs/pc-games/lichii.md) | zortos293/Lichii | 模拟器 |
 | [TotK Recomp](docs/pc-games/totk-recomp.md) | valentderah/totk-pc-recomp | 游戏重编译 |

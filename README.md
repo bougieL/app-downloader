@@ -16,7 +16,7 @@
 在 Claude Code 里直接说：
 
 - “下载 Clash Verge Rev”
-- “更新 opencode”
+- “更新 pi”
 - “找找最近有什么值得装的新项目”
 
 Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补一份文档，然后按当前平台挑选 release 资产、校验并安装。
@@ -89,7 +89,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 
 ## CLI 工具的安装与更新
 
-CLI 工具（opencode、pi、codex、claude 等）不走 GitHub Release 下载，各自的安装方式不同：
+CLI 工具（pi、codex、claude 等）不走 GitHub Release 下载，各自的安装方式不同：
 官方安装脚本、npm / pnpm / bun / yarn、brew、winget、系统包管理器……
 
 每份 CLI 文档都包含三节：

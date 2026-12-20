@@ -17,7 +17,7 @@
 
 ## CLI 工具的安装与更新
 
-CLI 工具（opencode、pi、codex、claude 等）**不走 GitHub Release 下载安装包**，走的是各自的安装方式：
+CLI 工具（pi、codex、claude 等）**不走 GitHub Release 下载安装包**，走的是各自的安装方式：
 官方安装脚本、npm / pnpm / bun / yarn、brew、winget、系统包管理器、mise、nix……
 
 ### 文档怎么写
@@ -36,7 +36,7 @@ CLI 工具（opencode、pi、codex、claude 等）**不走 GitHub Release 下载
 - 检测用各包管理器的全局列表 + 真实路径的**路径片段**。npm / pnpm 装出来的命令在 PATH 上是 shim 脚本，
   `readlink -f` 拿到的还是 shim 自己，这种情况以全局列表为准。
 - 判断不出来就问用户，不要猜，更不要擅自换方式重装。
-- 工具自带的更新命令（`opencode upgrade`、`codex update`、`claude update`、`pi update`）内部也是按原方式更新，
+- 工具自带的更新命令（`codex update`、`claude update`、`pi update`）内部也是按原方式更新，
   但自动检测可能和实际情况不符，要和检测结果核对；不一致就按检测结果手动执行对应那条。
 
 ### 路径写法

@@ -58,6 +58,7 @@ Claude 会先在 `docs/` 里找对应应用；没有就搜索官方仓库并补�
 | [GNOME 扩展](docs/gnome-extensions.md) | extensions.gnome.org（非 GitHub Release） | 桌面增强 |
 | [GNOME Tweaks](docs/gnome-tweaks.md) | Fedora 官方包（dnf） | 桌面设置 |
 | [Waydroid](docs/waydroid/README.md) | Fedora 官方包 + WayDroid-ATV 社区镜像（非 GitHub Release） | Android 容器 |
+| [Polaris](docs/polaris.md) | papi-ux/polaris | 串流主机端（Moonlight 兼容） |
 
 非应用类的文档：
 

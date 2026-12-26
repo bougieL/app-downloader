@@ -160,7 +160,8 @@ sudo dnf remove polaris           # 装了 polaris-kms 先跑 sudo -H polaris --
    vainfo --display drm --device /dev/dri/renderD128 | grep -E "VAProfile(H264|HEVC|AV1)"
    ```
    看到 `VAEntrypointEncSlice` 才是能编码；只有 `VAEntrypointVLD` 说明只能解码
-   （AMD VA-API 目前 AV1 只有解码，没有编码入口）
+   （注意输出可能很长，别截断：RX 9070 XT 实测 AV1 同时有 VLD 解码和 EncSlice 编码两个入口，
+   截断后误判成「只有解码」；Polaris 文档说的「不带 AV1」指的是 Vulkan Video 那条路线，VA-API 路线会探测 GPU 实际能力）
 
 3. **装完不重启的话虚拟输入要先加载模块**：包脚本会提示 `sudo modprobe uinput uhid`，
    或者跑一次 `sudo -H polaris --setup-host`（它会 reload udev 规则并加载模块）

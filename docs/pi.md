@@ -180,3 +180,7 @@ pnpm 全局在 `~/.local/share/pnpm`）要进 PATH；本机统一加在
 - **本机状态（2026-12-19 升级）**：仍是 pnpm 装的，用显式版本号
   `pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @earendil-works/pi-coding-agent@1.10.0`
   从 1.8.0 升到 **1.10.0**（`@latest` 此前会解析到旧版，钉版本号最稳）。
+
+- **本机状态（2026-12-27 升级）**：仍是 pnpm 装的，钉版本号
+  `pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @earendil-works/pi-coding-agent@1.12.0`
+  从 1.10.0 升到 **1.12.0**。

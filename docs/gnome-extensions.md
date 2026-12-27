@@ -352,3 +352,8 @@ curl -fsSL "https://extensions.gnome.org/download-extension/<uuid>.shell-extensi
 ```
 
 和 `~/.local/share/gnome-shell/extensions/<uuid>/metadata.json` 的 `version` 对一下，一致就跳过。
+
+**本机状态（2026-12-27 更新）**：批量比对 10 个扩展，只有 blur-my-shell 有新版
+（80 → 81，metadata 声明支持 GNOME 51），用方式 B 重新下载 zip 覆盖 + `glib-compile-schemas`，
+重新登录生效。批量比对时**每个 uuid 要单独下载 zip**（复用同一个临时文件会把最后下载的那个包
+错解进别的扩展目录）。

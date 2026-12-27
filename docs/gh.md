@@ -128,3 +128,6 @@ gh completion -s zsh > ~/.local/share/zsh/site-functions/_gh
 - mise 的 shim 和真实路径会同时出现在 PATH 上，`which -a gh` 看到两条是正常的，
   前面那条（真实路径）才生效。
 - gh 自己的配置在 `~/.config/gh/`（`hosts.yml` 存各 host 的 token），换机器或清理时注意别删。
+
+- **本机状态（2026-12-27 升级）**：mise 装的（aqua 后端）。配置里钉的是完整版本号（如 `2.107.0`），
+  `mise upgrade gh` 不跨钉住的版本，要用 `mise upgrade gh --bump` 才会升到 2.108.0 并同步配置。

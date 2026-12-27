@@ -14,7 +14,14 @@ Fedora GNOME（Wayland）下的中文拼音输入法。GNOME 原生用 IBus 框�
 | 插件 | `librime-octagram` / `librime-lua` / `librime-predict` | 系统包，装在 `/usr/lib64/rime-plugins/` |
 | 用户词频 | `~/.config/ibus/rime/rime_ice.userdb` | 自动学习，leveldb 格式 |
 
-`ibus-libpinyin` 仍然装着，作为备选引擎保留在 GNOME 输入源列表里。
+`ibus-libpinyin` 仍然装着，但只装未启用（2026-12-27 核实，输入源列表里只有 `rime` 和 `us`）；
+要用它时在 GNOME 设置里手动加回输入源即可。
+
+Fedora Workstation 自带的其它 ibus 引擎（anthy / chewing / hangul / m17n / typing-booster）
+**2026-12-27 已卸载**（`sudo dnf remove`，连带 anthy-unicode、libchewing、libhangul、m17n-db 等依赖）。
+注意 **wl-clipboard 是 typing-booster 拉进来的依赖**，删引擎会被连带卸掉，删完要单独
+`dnf install wl-clipboard` 装回来标记成显式安装。卸载后 `ibus list-engine` 在注销前仍会列出这些
+引擎——那是运行中守护进程的内存视图，重新登录后消失（磁盘上的 component 文件已随 rpm 删除）。
 
 ## 安装方式清单
 

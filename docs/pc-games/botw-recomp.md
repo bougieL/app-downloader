@@ -328,3 +328,7 @@ exec /home/bougie/.local/opt/savagewind/Savage_Wind-<版本>-x86_64.AppImage "$@
   `SAVAGEWIND_CJK_FONT` 指到 Maple Mono Normal CN 补汉字。
   另外 `/usr/share/fonts/truetype/wqy/wqy-microhei.ttc` 是指向 Maple Mono 的**软链**
   （上游硬编码找的就是这个路径），所以即使不设环境变量也能找到中文字体。
+
+- **2026-12-27 更新：0.7.0-beta.1 → 0.7.2-beta.1**。下载新 AppImage 到
+  `~/.local/opt/savagewind/`（113 MB）并 `chmod +x`，旧版改名留作 `.bak-2026-12-27`，
+  启动器 `~/.local/bin/savagewind` 的 `APPIMAGE=` 改指新文件。设置与存档不受影响。

@@ -175,3 +175,7 @@ oh-my-zsh 也内置了 `codex` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里�
   升级时 pnpm 12.30.1 打印 `The build settings in .../pnpm-workspace.yaml are deprecated,
   move them under globalPackagesConfig`：只是弃用警告，不影响安装；要消除就按提示把 build 配置迁到
   `~/.config/pnpm/config.yaml` 的 `globalPackagesConfig`。
+
+- **本机状态（2026-12-27 升级）**：仍是 pnpm 装的，钉版本号
+  `pnpm add -g --config.minimumReleaseAge=0 --allow-build=@openai/codex @openai/codex@0.180.0`
+  从 0.178.0 升到 **0.180.0**。

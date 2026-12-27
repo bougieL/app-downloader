@@ -198,3 +198,8 @@ mise completion zsh > ~/.local/share/zsh/site-functions/_mise
   随后 `mise upgrade` 一次升了 4 个工具：fzf 0.75.0→0.76.0、gh 2.106.1→2.108.0、
   node 22.23.5→22.24.0、pnpm 12.28.0→12.30.1。这次 `gh` 没有触发 attestations 验证失败，
   不用临时关 `aqua.github_attestations`。
+
+- **本机状态（2026-12-27 升级）**：`mise self-update --yes` 从 2026.12.11 升到 **2026.12.18**。
+  `mise upgrade` 后各工具都在配置范围内最新：gh 用 `--bump` 升到 2.108.0；
+  fzf 上游出了 0.77.0 但发布不满 24h，被 `minimum_release_age`（24h 保护）挡住，当晚才 eligible，
+  不是失败；node / pnpm / ripgrep / eza / fd / zoxide 维持当前大版本内最新。

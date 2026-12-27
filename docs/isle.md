@@ -73,3 +73,7 @@ gnome-extensions enable isle@zickrian.github.io
 - RPM 无 GPG 签名；安装前必须校验 Release 附带的 SHA-256。
 - 卸载系统级包前，若多个用户用过扩展，按上游要求先执行
   `isled --unhook-all`，再删除或升级包。
+
+- **本机状态（2026-12-27 升级）**：RPM 方式 1.8.6 → **1.9.2**（下载
+  `isle-1.9.2-1.x86_64.rpm` 和 `.sha256`，`sha256sum -c` 通过后 `sudo dnf install`）。
+  Shell 扩展部分要注销重登才会加载新版。

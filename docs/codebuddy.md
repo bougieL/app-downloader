@@ -232,3 +232,6 @@ pnpm 装的话全局 bin 目录（`~/.local/share/pnpm`）也要进。本机统�
   `pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @tencent-ai/codebuddy-code@2.191.3`
   从 2.190.0 升到 **2.191.3**。升级时该工具正在运行，原地替换不影响当前进程，
   但要重启工具才用上新版本。
+- **本机状态（2026-12-27 升级）**：仍是 pnpm 装的，用
+  `pnpm add -g --config.minimumReleaseAge=0 --allow-build=@tencent-ai/codebuddy-code @tencent-ai/codebuddy-code@2.192.0`
+  从 2.191.3 升到 **2.192.0**。

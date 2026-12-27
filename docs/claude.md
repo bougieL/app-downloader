@@ -250,3 +250,7 @@ Claude Code **没有 shell 补全命令**（`claude --help` 里没有 `completio
 - **本机状态（2026-12-19 升级）**：仍是 pnpm 装的，用
   `pnpm add -g --force --config.minimumReleaseAge=0 --allow-build=@anthropic-ai/claude-code @anthropic-ai/claude-code@2.1.353`
   从 2.1.337 升到 **2.1.353**；带 `--force` 是因为本地 manifest 锁着旧版本，不带时 pnpm 会判定无需重装。
+
+- **本机状态（2026-12-27 核实）**：已改回**原生安装**（`~/.local/bin/claude` 软链到
+  `~/.local/share/claude/versions/<版本>`，pnpm 全局列表里已没有 claude），版本 2.1.358，
+  `claude update` 确认已是最新。原生装的更新用 `claude update`，不用再走 pnpm。

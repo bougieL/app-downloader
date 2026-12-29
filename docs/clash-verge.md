@@ -54,6 +54,9 @@ Fedora 上 rpm 资产是 `Clash.Verge-<版本>-1.x86_64.rpm`，升级用
   跑一次 `sudo /usr/bin/clash-verge-service-install` 就会把内核装回
   `/var/lib/clash-verge-service/cores/`、enable 并拉起服务，内核和 mixed-port 立刻恢复。
   **不要为了升级去 kill 正在运行的 GUI**：进程会继续用旧文件，TUN 设备等用户自己重启一次 GUI 再回来。
+- **本机状态（2026-12-29 升级）**：Fedora 45，rpm 2.5.10 → **2.6.0**，升级时 GUI 和服务都在运行，
+  `dnf install` 直接覆盖成功；随后 `sudo /usr/bin/clash-verge-service-install` 恢复服务，
+  内核重启、mixed-port 7897 立即恢复。GUI 一直没动，跑的还是旧版进程，用户重启 GUI 后才上 2.6.0。
 
 ### macOS
 

@@ -203,3 +203,7 @@ mise completion zsh > ~/.local/share/zsh/site-functions/_mise
   `mise upgrade` 后各工具都在配置范围内最新：gh 用 `--bump` 升到 2.108.0；
   fzf 上游出了 0.77.0 但发布不满 24h，被 `minimum_release_age`（24h 保护）挡住，当晚才 eligible，
   不是失败；node / pnpm / ripgrep / eza / fd / zoxide 维持当前大版本内最新。
+
+- **本机状态（2026-12-29 升级，另一台 Fedora 45 机器）**：`mise self-update --yes` 从 2026.12.11 升到
+  **2026.12.20**；`mise upgrade` 升了 fzf 0.76.0→0.77.0、pnpm 12.30.1→12.31.0；
+  gh 2.108.0 已是最新（`--bump` 无变化）。

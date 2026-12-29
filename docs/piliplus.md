@@ -96,3 +96,9 @@ rpm 方式装的包在 dnf 里记为 `@commandline`（本地安装），**`dnf u
 从 `bggRGjQaUbCoE/PiliPlus` 的 `2.2.1` 下载 `PiliPlus_linux_2.2.1+5655_amd64.rpm`，
 用 `sudo dnf install ./...rpm` 安装成功，版本 `piliplus-2.2.1+5655-1.x86_64`，
 程序在 `/opt/PiliPlus/piliplus`，`/usr/bin/piliplus` 是指向它的软链。
+
+- **本机状态（2026-12-29 升级）**：rpm 2.2.1+5655 → **2.2.2+5717**（tag `2.2.2-pre`）。
+  `releases/latest` 指向 tag `2.2.2-pre2`，但它的 rpm 资产只有 11 KB——上游传坏的包
+  （`rpm -qip` 能正常读出 Version，`curl` 也下得动，别当成下坏了重试），改下
+  `2.2.2-pre` 的 15.5 MB 正常包。升级时实例未运行，`gh release download`
+  偶发下出截断包，换 `curl -fL -C -` 重下即可。

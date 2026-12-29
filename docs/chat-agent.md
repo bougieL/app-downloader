@@ -164,6 +164,10 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
 - **本机状态（2026-12-09 升级）**：Fedora 45 / amd64，rpm 1.53.2 → **1.54.0**
   （`sudo dnf install ./chat-agent-1.54.0.x86_64.rpm`）。升级时 ChatAgent 正在运行，
   rpm 直接覆盖成功，**重启 ChatAgent 后才跑上 1.54.0**。
+- **本机状态（2026-12-29 升级）**：Fedora 45 / amd64，rpm 1.62.1 → **1.65.3**
+  （`sudo dnf install ./tmp/rpms/chat-agent-1.65.3.x86_64.rpm`）。升级时 ChatAgent 正在运行，
+  rpm 直接覆盖成功；重启后才跑上 1.65.3。中间的 1.59–1.62 各版本不在这台机器的升级记录里，
+  应是应用内自行升级或其它会话装的。
 
 ### AppImage 起不来：缺 libfuse.so.2
 

@@ -53,3 +53,6 @@ deb 装到 `/usr/bin`，`Exec=wake` 裸名就能用，不受上面那个 PATH �
   （`wake-cli --version` 核对，别用会开数据库的 `wake --version`）。
   该 release 只有安装包、没有 checksum 资产，无法用 `sha256sum -c` 校验。
   升级只替换文件，不启动 GUI。
+- **本机状态（2026-12-29 升级）**：同方式，0.10.5 → **0.11.8**
+  （`gh release download v0.11.8` 下 `wake-0.11.8-linux-amd64.tar.gz`，解包跑 `install.sh`），
+  `wake-cli --version` 核对通过。升级时 GUI 未运行。

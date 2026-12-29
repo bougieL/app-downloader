@@ -71,3 +71,5 @@ macOS 端暂时只有 Apple Silicon（arm64）构建。
   （`sudo dnf install ./tmp/tessera/tessera-1.32.3.x86_64.rpm`）。
   本地 `@commandline` 包安装会打印 `skipped OpenPGP checks`，是正常提示不是失败。
   升级时不启动应用；要让运行中的实例用上新版本，需由用户自己重启 Tessera。
+- **本机状态（2026-12-29 升级）**：rpm 原地升级 1.32.3 → **1.33.1**
+  （`sudo dnf install ./tmp/rpms/tessera-1.33.1.x86_64.rpm`），实例未运行。

@@ -35,3 +35,6 @@ gh api repos/sst/opencode/releases/latest --jq .tag_name
 - release 里同时有 CLI zip 和 desktop 包，本机装的是 desktop rpm，别下混。
 - rpm 无签名，`dnf install` 本地包会提示 skipped OpenPGP checks，正常，忽略即可。
 - **本机状态（2026-12-27 升级）**：rpm 2.6.4 → **2.6.7**，装在 `/usr/bin/opencode`。
+- **本机状态（2026-12-29 升级，另一台 Fedora 45 机器）**：rpm 2.6.4 → **2.6.7**
+  （`sudo dnf install ./opencode-desktop-linux-x86_64.rpm`）。这台机器之前停在 2.6.4，
+  12-27 那条记录当时没落在它身上，本次才是实际升级。

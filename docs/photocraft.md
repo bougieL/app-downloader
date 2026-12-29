@@ -146,6 +146,11 @@ CLI 随桌面程序走同一份资产，所以更新就是更新桌面程序，�
   **别把这个错误当成失败**，flatpak 已经把旧版本换掉了。装完用
   `flatpak list --app --columns=application,version` 核对版本号（本次 0.21.0 → 0.22.0，已确认生效）。
 
+- **本机状态（2026-12-29 升级）**：user 层 bundle 0.23.1 → **0.24.6**（下载 release 的
+  `photocraft-0.24.6-linux-x86_64.flatpak` + `SHA256SUMS.txt`，`grep 'linux-x86_64.flatpak' SHA256SUMS.txt
+  | sha256sum -c -` 校验通过后 `flatpak install --user --noninteractive` 装入）。
+  `photocraft-origin` 远程不提供更新，bundle 手动装仍是唯一通道。
+
 - **校验用 grep 过滤出目标架构那一条**，直接 `sha256sum -c SHA256SUMS.txt` 会因为其它架构的资产
   没下载而报一堆「没有那个文件或目录」。只校验自己下的那个文件：
 

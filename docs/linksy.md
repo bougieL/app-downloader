@@ -154,3 +154,6 @@ rpm/deb 装的就用 `sudo dnf install ./linksy-<新版本>-1.x86_64.rpm` 覆盖
 - **装完新版后台 `linksyd` 还是旧的**：flatpak 不会动正在跑的进程，
   装完 0.19.1 后 `pgrep -af linksyd` 仍是旧 commit 的进程，
   要重开 Linksy（或 `pkill -f linksy-app` 后重新启动）才切到新版。
+- **本机状态（2026-12-29 升级）**：user 层 bundle 0.19.1 → **0.21.0**
+  （`linksy-0.21.0.flatpak`，`flatpak install --user --noninteractive` 覆盖装）。
+  升级时没有 `linksyd` 在跑。

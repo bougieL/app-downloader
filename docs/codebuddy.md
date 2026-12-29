@@ -235,3 +235,6 @@ pnpm 装的话全局 bin 目录（`~/.local/share/pnpm`）也要进。本机统�
 - **本机状态（2026-12-27 升级）**：仍是 pnpm 装的，用
   `pnpm add -g --config.minimumReleaseAge=0 --allow-build=@tencent-ai/codebuddy-code @tencent-ai/codebuddy-code@2.192.0`
   从 2.191.3 升到 **2.192.0**。
+
+- **本机状态（2026-12-29 升级，另一台 Fedora 45 机器）**：仍是 pnpm 装的，命令同上，
+  从 2.191.3 升到 **2.192.0**。

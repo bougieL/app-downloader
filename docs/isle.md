@@ -77,3 +77,6 @@ gnome-extensions enable isle@zickrian.github.io
 - **本机状态（2026-12-27 升级）**：RPM 方式 1.8.6 → **1.9.2**（下载
   `isle-1.9.2-1.x86_64.rpm` 和 `.sha256`，`sha256sum -c` 通过后 `sudo dnf install`）。
   Shell 扩展部分要注销重登才会加载新版。
+- **本机状态（2026-12-29 升级，另一台 Fedora 45 机器）**：RPM 方式 1.8.6 → **1.9.2**，
+  同样下 rpm + `.sha256` 校验后 `sudo dnf install`（这台机器没经历过 12-27 那次升级）。
+  扩展新版同样要注销重登才加载。

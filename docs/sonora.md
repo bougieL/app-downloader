@@ -52,3 +52,5 @@ flatpak update --user io.github.nolight132.sonora
 
 flatpak stable 通道跟随上游 release（通常 release 后同步推送到自托管仓库）。
 上游仓库地址 `sonorahq/sonora`，对版本时看 GitHub 最新 release tag（如 `v0.55.0`）。
+
+- **本机状态（2026-12-29 升级）**：`flatpak update --user` 从 0.55.1 升到 **0.55.2**（sonora 远程正常通道）。

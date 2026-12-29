@@ -254,3 +254,9 @@ Claude Code **没有 shell 补全命令**（`claude --help` 里没有 `completio
 - **本机状态（2026-12-27 核实）**：已改回**原生安装**（`~/.local/bin/claude` 软链到
   `~/.local/share/claude/versions/<版本>`，pnpm 全局列表里已没有 claude），版本 2.1.358，
   `claude update` 确认已是最新。原生装的更新用 `claude update`，不用再走 pnpm。
+
+- **本机状态（2026-12-29 升级，另一台 Fedora 45 机器）**：这台机器当时实际是 **pnpm 装的 2.1.353**——
+  上面 12-27「改回原生安装」的记录不属于它（`~/.local/bin/claude` 和
+  `~/.local/share/claude/versions/` 都不存在）。pnpm 旧副本是唯一的 claude，
+  重装最新版覆盖即可：`pnpm add -g --config.minimumReleaseAge=0 --allow-build=@anthropic-ai/claude-code
+  @anthropic-ai/claude-code@latest` → **2.1.358**。这台机器的网络下原生安装脚本仍会 302，继续用 pnpm。

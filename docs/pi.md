@@ -184,3 +184,6 @@ pnpm 全局在 `~/.local/share/pnpm`）要进 PATH；本机统一加在
 - **本机状态（2026-12-27 升级）**：仍是 pnpm 装的，钉版本号
   `pnpm add -g --ignore-scripts --config.minimumReleaseAge=0 @earendil-works/pi-coding-agent@1.12.0`
   从 1.10.0 升到 **1.12.0**。
+
+- **本机状态（2026-12-29 升级，另一台 Fedora 45 机器）**：仍是 pnpm 装的，钉版本号同上，
+  从 1.10.0 升到 **1.12.0**。

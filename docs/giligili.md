@@ -54,3 +54,7 @@ flatpak install --user -y tmp/giligili-linux-x64.flatpak
 
 - Flatpak 包内的版本字符串可能落后于 Release tag（如 v0.1.21 的包里显示 0.1.19），
   这是上游没更新内部版本号，不影响功能，以 Release tag 为准。
+
+- **本机状态（2026-12-29 升级）**：user 层 bundle 0.1.19 → **0.1.25**（tag v0.1.25 的
+  `giligili-linux-x64.flatpak`，`flatpak install --user --noninteractive` 覆盖装）。
+  `giligili` 远程仓库本身拉不到更新（appstream 引用缺失），更新走 bundle。

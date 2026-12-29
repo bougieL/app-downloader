@@ -179,3 +179,6 @@ oh-my-zsh 也内置了 `codex` 插件，在 `~/.zshrc` 的 `plugins=(...)` 里�
 - **本机状态（2026-12-27 升级）**：仍是 pnpm 装的，钉版本号
   `pnpm add -g --config.minimumReleaseAge=0 --allow-build=@openai/codex @openai/codex@0.180.0`
   从 0.178.0 升到 **0.180.0**。
+
+- **本机状态（2026-12-29 升级，另一台 Fedora 45 机器）**：仍是 pnpm 装的，钉版本号同上，
+  从 0.179.0 升到 **0.180.0**（这台机器没经历过 12-27 那次升级）。

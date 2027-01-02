@@ -104,8 +104,8 @@ codebuddy update
 # npm
 npm update -g @tencent-ai/codebuddy-code
 
-# pnpm
-pnpm update -g @tencent-ai/codebuddy-code
+# pnpm（清单里版本写死时 update -g 升不动，见下面「pnpm 装的升不动」那节）
+pnpm add -g @tencent-ai/codebuddy-code@latest
 
 # yarn
 yarn global add @tencent-ai/codebuddy-code@latest
@@ -122,6 +122,33 @@ brew upgrade codebuddy-code
 ```bash
 codebuddy --version
 which -a codebuddy
+```
+
+### pnpm 装的升不动（2027-01 实测）
+
+**现象**：npm 上最新版是 2.193.0（`npm view @tencent-ai/codebuddy-code version`），
+`pnpm update -g @tencent-ai/codebuddy-code` 跑完却报 `+ @tencent-ai/codebuddy-code 2.192.0`，
+`codebuddy --version` 还是 2.192.0，不报错也不提示。换成 `pnpm add -g ...@latest`
+解析出来的还是 2.192.0，`pnpm outdated -g` 也是空的。
+
+**原因**有两层，要分别处理：
+
+1. **全局清单把版本写死了。** 当时 pnpm 的全局清单（`pnpm root -g` 那一层下的 `package.json`）里是
+   `"@tencent-ai/codebuddy-code": "2.192.0"`，没有 `^`。`pnpm update -g` 只在声明的范围内更新，
+   写死的范围永远不动——带上 `--config.minimumReleaseAge=0` 跑 `update` 也只是 `Already up to date`。
+   跑一次 `add @latest` 之后清单会改成带 `^` 的写法（这次变成 `^2.192.0`），以后 `update -g` 才升得动。
+2. **发布闸门挡住刚发布的新版。** 发布闸门（minimumReleaseAge）只放行发布已满一定时间的版本，
+   2.193.0 当天才发布两个多小时，`add @latest` 解析成的是「已过闸门的最新版」2.192.0。
+   `pnpm config get minimumReleaseAge` 查出来是 `undefined`，但闸门照样生效（和 `docs/mmx-cli.md` 记的同一个坑）。
+   验证方法：`pnpm outdated -g` 是空的，加上 `--config.minimumReleaseAge=0` 才列出 2.192.0 → 2.193.0。
+
+**解决**：清单写死的先跑一次 `pnpm add -g @tencent-ai/codebuddy-code@latest` 把它改成带 `^` 的写法。
+刚发布的新版不急就等闸门过期后再更新；确实要立刻升，和 pi / mmx 一样显式关掉闸门：
+
+```bash
+pnpm add -g @tencent-ai/codebuddy-code@latest
+pnpm add -g --config.minimumReleaseAge=0 @tencent-ai/codebuddy-code@latest   # 关闸门
+pnpm outdated -g --config.minimumReleaseAge=0                                # 只看被闸门挡住的有哪
 ```
 
 ## 登录

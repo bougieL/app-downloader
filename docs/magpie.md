@@ -125,6 +125,22 @@ magpie --version
   `curl -fsSL https://usemagpie.ai/install.sh | sh` 装的 **GUI 桌面端**，版本 `0.1.6332`，
   脚本自动校验 SHA-256，装在 `~/.local/bin/magpie`（普通文件）。
   本机 GTK 3 + `webkit2gtk4.1` 已就绪，全程没有用 sudo。
+- **本机状态（2027-01-01 升级）**：同一种装法，`magpie update` 从 0.1.8138 升到 **0.1.8170**（stable 通道）。
+- **`update check` 报的版本可能落后于 GitHub `releases/latest`**（2027-01 实测）：
+  `magpie update check` 说 `0.1.8170 is out`，而 `yetone/magpie-releases` 的 latest 已经是 v0.1.8197。
+  这不是失败：`magpie update` 只跟自己所在的发布通道走，更新完会打印
+  `0.1.8170 is up to date on the stable channel`。要更新的版本以 `magpie update check` 为准，
+  别为了追 GitHub 上的版本号去手动下载覆盖二进制。
+- **`magpie update` 在慢节点上要下 40 分钟以上，别套短超时**（2027-01 实测）：
+  它下的 `magpie-linux-amd64` 是约 147 MB 的单连接下载，按连接限速时只有 50–60 KB/s
+  （见 `docs/mirrors.md` 的「大文件用 aria2c 多连接」）。外面套 `timeout 600` 的那次被杀后
+  `magpie --version` 还是旧版，命令又是 `| tail` 接的，退出码是 0，看上去像成功了。
+  放到后台、不套超时重跑才下完（20:43 开始，21:27 结束）。下完以 `magpie --version` 为准。
+- **更新器自己会拉起新版的常驻进程**（2027-01 实测）：`magpie update` 最后会打印
+  `magpie 0.1.8138 restarts into 0.1.8170 now, handing its gateway over: nothing in flight is cut`，
+  然后自己启动一个新的 `magpie tray` 进程（跑的是新版二进制）。正在开着的 GUI 窗口进程不会被杀，
+  但它跑的还是已被替换的旧文件（`ls -l /proc/<pid>/exe` 末尾带 `(deleted)`），
+  要完全用上新版得用户自己重开一次 GUI。
 - 别直接跑裸 `magpie` 来「试探」有没有装——它是 GUI，会开窗口；用 `magpie --version`、
   `magpie ls`、`magpie --help`。
 - GUI 是链接 glibc 的二进制，在 musl 系统（Alpine）上起不来，那里用 `--tui`。

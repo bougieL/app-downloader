@@ -176,6 +176,25 @@ mise completion zsh > ~/.local/share/zsh/site-functions/_mise
     mise use -g gh
   ```
 
+- **`self-update` 在慢节点上要下 20 分钟以上，别套短超时**（2027-01 实测）：
+  现象是打印 `Selected mise 2026.12.22 (minimum release age: 24h)` 和 `downloading release` 之后一直没有输出。
+  外面套 `timeout 900` 的那次在 15 分钟时被杀，`mise --version` 还是旧版，
+  而命令是 `... | tail` 接的，退出码是 `tail` 的 0，看上去像成功了。
+  不带代理环境变量跑的那次十多分钟连 `Selected` 都没打印出来。
+  原因是它下的是单个 `mise-<版本>-linux-x64.tar.gz`（约 85 MB），单连接、按连接限速
+  （见 `docs/mirrors.md` 的「大文件用 aria2c 多连接」），而且和别的下载抢带宽；
+  直连 GitHub 在 fake-ip + TUN 下不通（见 `docs/mirrors.md`）。
+  解决是带上代理环境变量、放到后台跑、不要套超时，下完会打印 `Updated mise to <版本>`（这次用了约 25 分钟）：
+
+  ```bash
+  HTTPS_PROXY=http://127.0.0.1:<代理端口> HTTP_PROXY=http://127.0.0.1:<代理端口> \
+    mise self-update --yes
+  mise --version     # 以这里为准，别看管道的退出码
+  ```
+
+  中途被杀的那几次会在 `/tmp/.tmpXXXXXX/` 各留一个半截的 `mise-*.tar.gz`（52 MB），确认没有 `mise self-update`
+  在跑之后可以删掉。
+
 - **本机状态（2026-12-05 升级）**：**官方安装脚本装的**（`curl https://mise.run | sh`），
   真实路径 `~/.local/bin/mise`，版本 2026.12.2（`self-update` 选的会比 GitHub latest 低一点，
   是发布 24h 保护，不是失败）。

@@ -96,6 +96,10 @@ gdbus call --session --dest org.gnome.Shell.Extensions \
 | 下载（指定版本） | 同上，改用 `?version_tag=<pk>` |
 | 扩展详情页 | `https://extensions.gnome.org/extension/<id>/<slug>/`，页面里的 `data-versions` 属性给出每个 shell 版本对应的 pk |
 
+查「本机装的版本是不是最新」要用**查元信息**那条（`extension-info/?uuid=<uuid>&shell_version=<版本>`），
+返回 `version` / `version_tag` / `pk`。列表接口 `api/v1/extensions/?uuid=<uuid>`（2027-01 实测）
+返回的条目里**没有 `version` 字段**，拿它比版本会得到 `None`；`shell_versions` 也要从 `extension-info` 里取。
+
 ## 更新
 
 沿用当初的安装方式：

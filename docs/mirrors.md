@@ -253,6 +253,28 @@ done
 
 大文件下载用 `curl -C -` 断点续传，重试时不会从头下。
 
+### 大文件用 aria2c 多连接（2027-01 实测）
+
+**现象**：节点限速是**按连接**算的，单连接只有 60–100 KB/s。`gh release download` 和 `curl` 都是单连接，
+下 95 MB 的 tessera rpm、172 MB 的 opencode rpm 要 20 分钟以上；`gh release download` 没有超时参数，
+外层套 `timeout 240` 只会留下一个半截文件。四个包串行下载超过 10 分钟没完成。
+
+**原因**：同一条连接被限速，多开连接各自限速，加起来就快。
+
+**解决**：用 `aria2c` 开 8 个连接走代理，实测 420–480 KB/s，是单连接的 5 倍左右，
+四个包（共约 296 MB）10 分钟内下完：
+
+```bash
+aria2c -x 8 -s 8 -k 1M --continue=true --allow-overwrite=true --auto-file-renaming=false \
+  --all-proxy=http://127.0.0.1:<代理端口> \
+  -d tmp/<应用> -o <资产名> \
+  "https://github.com/<owner>/<repo>/releases/download/<tag>/<资产名>"
+```
+
+- `--continue=true` 能续上 `gh` / `curl` 留下的半截文件（单连接顺序下载的那部分）。
+- 资产名里带 `+` 时 URL 里要写成 `%2B`（如 PiliPlus 的 `2.2.2%2B5765`），`gh release download --pattern` 不受影响。
+- 下完用 `rpm -qp <包>` 核对包名版本，文件大小和 `curl -sIL` 的 `content-length` 对得上再装。
+
 ## 回滚
 
 ```bash
